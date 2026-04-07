@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envision by InMode</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+
+  :root {
+    --black: #000000;
+    --light-bg: #f5f5f7;
+    --text-dark: #1d1d1f;
+    --text-secondary: rgba(0, 0, 0, 0.8);
+    --text-tertiary: rgba(0, 0, 0, 0.48);
+    --white: #ffffff;
+    --blue: #0071e3;
+    --link-dark: #2997ff;
+    --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Navigation (glass) ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  nav .nav-content {
+    width: 100%;
+    max-width: 980px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+  }
+
+  nav .nav-brand {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.12px;
+    color: var(--text-dark);
+    text-decoration: none;
+  }
+
+  nav .nav-brand span {
+    font-weight: 700;
+    opacity: 0.5;
+    margin-left: 6px;
+  }
+
+  nav .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  nav .nav-links a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  nav .nav-links a:hover {
+    color: var(--text-dark);
+  }
+
+  /* ── Hero Section ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 24px;
+    position: relative;
+  }
+
+  .hero-content {
+    max-width: 980px;
+  }
+
+  .hero-eyebrow {
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.374px;
+    line-height: 1.47;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.10;
+    letter-spacing: -0.28px;
+    color: var(--text-dark);
+  }
+
+  .hero .hero-subtitle {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: 0.196px;
+    color: var(--text-secondary);
+    margin-top: 16px;
+  }
+
+  /* ── Specialty Selector ── */
+  .specialty-selector {
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .specialty-btn {
+    background: transparent;
+    color: var(--text-tertiary);
+    padding: 10px 24px;
+    border-radius: 980px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: -0.224px;
+    text-decoration: none;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .specialty-btn:hover {
+    color: var(--text-dark);
+    border-color: rgba(0, 0, 0, 0.24);
+  }
+
+  .specialty-btn.active {
+    background: var(--text-dark);
+    color: var(--white);
+    border-color: var(--text-dark);
+    font-weight: 600;
+  }
+
+  /* ── Specialty Content ── */
+  .specialty-content {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .specialty-content.visible {
+    display: block;
+    opacity: 1;
+  }
+
+  /* ── Section: Overview (dark) ── */
+  .section-dark {
+    background: var(--white);
+    padding: 100px 24px;
+  }
+
+  .section-light {
+    background: var(--light-bg);
+    color: var(--text-dark);
+    padding: 100px 24px;
+  }
+
+  .section-inner {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.224px;
+    line-height: 1.29;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-dark .section-eyebrow { color: var(--blue); }
+  .section-light .section-eyebrow { color: var(--blue); }
+
+  .section-headline {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.10;
+    letter-spacing: -0.28px;
+    margin-bottom: 16px;
+  }
+
+  .section-dark .section-headline { color: var(--text-dark); }
+  .section-light .section-headline { color: var(--text-dark); }
+
+  .section-body {
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.374px;
+    line-height: 1.47;
+    max-width: 680px;
+  }
+
+  .section-dark .section-body { color: var(--text-secondary); }
+  .section-light .section-body { color: var(--text-secondary); }
+
+  /* ── Feature Grid ── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 56px;
+  }
+
+  .feature-card {
+    padding: 32px 28px;
+    border-radius: 12px;
+  }
+
+  .section-dark .feature-card { background: var(--light-bg); }
+  .section-light .feature-card { background: var(--white); }
+
+  .feature-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.12px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-dark .feature-label { color: var(--blue); }
+  .section-light .feature-label { color: var(--blue); }
+
+  .feature-title {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.19;
+    letter-spacing: 0.231px;
+    margin-bottom: 8px;
+  }
+
+  .section-dark .feature-title { color: var(--text-dark); }
+  .section-light .feature-title { color: var(--text-dark); }
+
+  .feature-desc {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.224px;
+    line-height: 1.43;
+  }
+
+  .section-dark .feature-desc { color: var(--text-secondary); }
+  .section-light .feature-desc { color: var(--text-secondary); }
+
+  /* ── Stat Row ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 56px;
+    text-align: center;
+  }
+
+  .stat-item {
+    padding: 32px 20px;
+  }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.07;
+    letter-spacing: -0.28px;
+  }
+
+  .section-dark .stat-num { color: var(--text-dark); }
+  .section-light .stat-num { color: var(--text-dark); }
+
+  .stat-label {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.224px;
+    line-height: 1.43;
+    margin-top: 8px;
+  }
+
+  .section-dark .stat-label { color: var(--text-secondary); }
+  .section-light .stat-label { color: var(--text-secondary); }
+
+  /* ── CTA Section ── */
+  .section-cta {
+    text-align: center;
+    padding: 80px 24px;
+    background: var(--white);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .section-cta .section-headline {
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+
+  .section-cta .section-body {
+    color: var(--text-tertiary);
+    margin: 0 auto 32px;
+    text-align: center;
+  }
+
+  .cta-link {
+    font-size: 21px;
+    font-weight: 400;
+    color: var(--link-dark);
+    text-decoration: none;
+    letter-spacing: 0.231px;
+  }
+
+  .cta-link:hover {
+    text-decoration: underline;
+  }
+
+  .cta-link::after {
+    content: ' >';
+  }
+
+  /* ── ROI Calculator ── */
+  .calc-context {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.224px;
+    line-height: 1.57;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin-bottom: 16px;
+  }
+
+  .calc-layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .calc-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    position: sticky;
+    top: 72px;
+    align-self: start;
+  }
+
+  .calc-input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.224px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .calc-input-group .calc-helper {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: -0.12px;
+    line-height: 1.5;
+    color: var(--text-tertiary);
+    margin-top: 8px;
+  }
+
+  /* Slider */
+  .calc-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .calc-slider-row input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(0,0,0,0.1);
+    outline: none;
+  }
+
+  .calc-slider-row input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--blue);
+    cursor: pointer;
+    border: none;
+  }
+
+  .calc-slider-value {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-dark);
+    min-width: 48px;
+    text-align: right;
+  }
+
+  /* Toggle buttons */
+  .calc-toggle {
+    display: flex;
+    gap: 0;
+    border-radius: 980px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .calc-toggle button {
+    flex: 1;
+    padding: 10px 12px;
+    border: none;
+    background: var(--white);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+    border-right: 1px solid rgba(0,0,0,0.06);
+    position: relative;
+  }
+
+  .calc-toggle button:last-child {
+    border-right: none;
+  }
+
+  .calc-toggle button:hover:not(.active) {
+    background: var(--light-bg);
+  }
+
+  .calc-toggle button::after {
+    content: '›';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: rgba(0,0,0,0.15);
+    transition: all 0.2s;
+  }
+
+  .calc-toggle button:hover::after {
+    color: var(--blue);
+  }
+
+  .calc-toggle button.active::after {
+    content: '✓';
+    font-size: 14px;
+    color: var(--white);
+  }
+
+  .calc-toggle button.active {
+    background: var(--blue);
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .calc-toggle button.active span {
+    color: var(--white) !important;
+  }
+
+  .calc-toggle-detail {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: 6px;
+    min-height: 16px;
+  }
+
+  /* Stepper */
+  .calc-stepper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .calc-stepper button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.12);
+    background: var(--white);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text-dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+  }
+
+  .calc-stepper button:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .calc-stepper-value {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text-dark);
+    min-width: 24px;
+    text-align: center;
+  }
+
+  /* Output cards */
+  .calc-outputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    align-content: start;
+  }
+
+  .calc-card {
+    padding: 24px;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .calc-card-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.12px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .calc-card-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.28px;
+    color: var(--text-dark);
+  }
+
+  .calc-card-sub {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: -0.12px;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+  }
+
+  .calc-card.hero-card {
+    background: var(--text-dark);
+    border: none;
+  }
+
+  .calc-card.hero-card .calc-card-label {
+    color: rgba(255,255,255,0.5);
+  }
+
+  .calc-card.hero-card .calc-card-num {
+    color: var(--white);
+    font-size: 48px;
+  }
+
+  .calc-card.hero-card .calc-card-sub {
+    color: rgba(255,255,255,0.4);
+  }
+
+  .calc-card.full-width {
+    grid-column: 1 / -1;
+  }
+
+  /* Compounding chart */
+  .compound-chart {
+    grid-column: 1 / -1;
+    padding: 24px;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .compound-chart .calc-card-label {
+    margin-bottom: 16px;
+  }
+
+  .compound-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 100px;
+  }
+
+  .compound-bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .compound-bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background: var(--blue);
+    transition: height 0.5s ease;
+    min-height: 4px;
+  }
+
+  .compound-bar-label {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+  }
+
+  .compound-bar-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  /* Assumptions panel */
+  .calc-assumptions {
+    margin-top: 32px;
+    padding: 24px 28px;
+    border-radius: 12px;
+    background: var(--light-bg);
+  }
+
+  .calc-assumptions h4 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.12px;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+  }
+
+  .calc-assumptions ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 24px;
+  }
+
+  .calc-assumptions li {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: -0.12px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    padding-left: 12px;
+    position: relative;
+  }
+
+  .calc-assumptions li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.2);
+  }
+
+  /* ── Flowchart ── */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 48px 0;
+    position: relative;
+  }
+
+  .flow-step {
+    flex: 1;
+    padding: 24px 20px;
+    background: var(--light-bg);
+    border-radius: 12px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .flow-step + .flow-step {
+    margin-left: 32px;
+  }
+
+  .flow-step + .flow-step::before {
+    content: '';
+    position: absolute;
+    left: -22px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0; height: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 10px solid rgba(0, 0, 0, 0.15);
+  }
+
+  .flow-who {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+
+  .flow-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.224px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .flow-desc {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: -0.12px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+
+  .flow-time {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  /* ── Role Cards ── */
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .role-card {
+    padding: 28px 24px;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .role-card .feature-label {
+    margin-bottom: 6px;
+  }
+
+  .role-card h3 {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -0.374px;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+
+  .role-card ul {
+    list-style: none;
+  }
+
+  .role-card li {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: -0.224px;
+    line-height: 1.43;
+    color: var(--text-secondary);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  }
+
+  .role-card li:last-child {
+    border-bottom: none;
+  }
+
+  /* ── Why It Works Grid ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .why-item {
+    padding: 20px 24px;
+    border-radius: 12px;
+    background: var(--light-bg);
+  }
+
+  .why-item h4 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.224px;
+    line-height: 1.29;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+
+  .why-item p {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: -0.224px;
+    line-height: 1.43;
+    color: var(--text-secondary);
+  }
+
+  /* ── Screening Section ── */
+  .screening-stat-banner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+    border-radius: 12px;
+    background: var(--light-bg);
+    margin-bottom: 48px;
+  }
+
+  .screening-stat-banner .stat-num {
+    font-size: 56px;
+    white-space: nowrap;
+  }
+
+  .screening-stat-banner p {
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.374px;
+    line-height: 1.47;
+    color: var(--text-secondary);
+  }
+
+  .screening-tests {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 48px;
+  }
+
+  .screening-test {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .screening-test:last-child {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .test-meta {
+    position: sticky;
+    top: 80px;
+    align-self: start;
+  }
+
+  .test-num {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: -0.12px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .test-name {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.19;
+    letter-spacing: 0.231px;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+
+  .test-time {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.12px;
+    color: var(--text-tertiary);
+  }
+
+  .test-body p {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.224px;
+    line-height: 1.57;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+
+  .test-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .test-body strong {
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .equipment-list {
+    list-style: none;
+    margin-top: 12px;
+  }
+
+  .equipment-list li {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.224px;
+    line-height: 1.43;
+    color: var(--text-secondary);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  }
+
+  .equipment-list li:last-child {
+    border-bottom: none;
+  }
+
+  .equipment-list li strong {
+    color: var(--text-dark);
+    font-weight: 600;
+  }
+
+  .screening-callout {
+    padding: 28px 32px;
+    border-radius: 12px;
+    background: var(--light-bg);
+    border-left: 3px solid var(--blue);
+  }
+
+  .screening-callout p {
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.374px;
+    line-height: 1.47;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  /* ── Research Section ── */
+  .research-intro {
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.374px;
+    line-height: 1.47;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin-bottom: 56px;
+  }
+
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+
+  .research-card {
+    padding: 32px 28px;
+    border-radius: 12px;
+    background: var(--light-bg);
+  }
+
+  .research-num {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: -0.224px;
+    margin-bottom: 8px;
+  }
+
+  .research-card h3 {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.19;
+    letter-spacing: 0.231px;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+
+  .research-card p {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.224px;
+    line-height: 1.50;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+
+  .research-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .research-stat {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .research-cite {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: -0.12px;
+    line-height: 1.33;
+    color: var(--text-tertiary);
+    font-style: italic;
+    margin-top: 8px;
+  }
+
+  .research-bottom-line {
+    max-width: 680px;
+    padding: 32px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .research-bottom-line h3 {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.19;
+    letter-spacing: 0.231px;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+
+  .research-bottom-line p {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: -0.224px;
+    line-height: 1.50;
+    color: var(--text-secondary);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 834px) {
+    .hero h1 { font-size: 40px; }
+    .hero .hero-subtitle { font-size: 21px; }
+    .section-headline { font-size: 32px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .research-grid { grid-template-columns: 1fr; }
+    .calc-layout { grid-template-columns: 1fr; }
+    .calc-inputs { position: static; }
+    .calc-outputs { grid-template-columns: 1fr; }
+    .calc-card.hero-card { grid-column: auto; }
+    .calc-assumptions ul { grid-template-columns: 1fr; }
+    .calc-card.hero-card .calc-card-num { font-size: 36px; }
+    .flow { flex-direction: column; gap: 12px; }
+    .flow-step + .flow-step { margin-left: 0; }
+    .flow-step + .flow-step::before { display: none; }
+    .role-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .screening-test { grid-template-columns: 1fr; gap: 16px; }
+    .test-meta { position: static; }
+    .screening-stat-banner { flex-direction: column; text-align: center; }
+    .screening-stat-banner .stat-num { font-size: 40px; }
+    .stat-row { grid-template-columns: 1fr; gap: 0; }
+    .stat-num { font-size: 40px; }
+    nav .nav-links { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 32px; }
+    .hero .hero-subtitle { font-size: 19px; }
+    .specialty-selector { flex-direction: column; gap: 10px; }
+    .section-dark, .section-light { padding: 64px 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-content">
+      <a href="/" class="nav-brand"><span style="color: var(--blue); opacity: 1;">Envision</span> by InMode</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#" data-section="challenge">Opportunity</a></li>
+        <li><a href="#" data-section="solution">Solution</a></li>
+        <li><a href="#" data-section="screening">Screening</a></li>
+        <li><a href="#" data-section="conversion">Conversion</a></li>
+        <li><a href="#" data-section="implementation">Implementation</a></li>
+        <li><a href="#" data-section="roi">ROI</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <img src="Envision_Logo_Black.png" alt="Envision by InMode" style="height: 160px; margin-bottom: 24px; margin-top: -15vh;">
+      <h1>The Multi-Modality Platform<br>for Modern Ophthalmology</h1>
+      <p style="font-size: 19px; font-weight: 400; letter-spacing: -0.224px; color: var(--text-tertiary); margin-top: 48px; margin-bottom: 6px;">Select your specialty</p>
+      <div class="specialty-selector">
+        <button class="specialty-btn" data-target="glaucoma">Glaucoma</button>
+        <button class="specialty-btn" data-target="cataract">Cataract / Refractive</button>
+        <button class="specialty-btn" data-target="oculoplastic">Oculoplastic</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ -->
+  <!-- GLAUCOMA -->
+  <!-- ════════════════════════════════════ -->
+  <div id="glaucoma" class="specialty-content">
+
+    <section id="challenge" class="section-dark">
+      <div class="section-inner">
+        <p class="section-eyebrow">Opportunity</p>
+        <h2 class="section-headline">Why Your Glaucoma Patients<br>Are Drowning in Dry Eye</h2>
+        <p class="research-intro">Glaucoma treatment saves vision. It also systematically destroys the ocular surface. Four distinct mechanisms are working against your patients simultaneously — and the longer they stay on therapy, the worse it gets.</p>
+
+        <div class="research-grid">
+          <div class="research-card">
+            <p class="research-num">01</p>
+            <h3>Prostaglandin Analogs Obliterate Meibomian Gland Function</h3>
+            <p>The first-line drug you prescribe is also the biggest offender. PGAs don't just lower IOP — they drive obstructive meibomian gland disease at a rate that should alarm every glaucoma specialist.</p>
+            <p>In a prospective study of medically treated glaucoma patients, <span class="research-stat">92% of those on PGA monotherapy had MGD</span>, and <span class="research-stat">95.7% of cases were the obstructive type</span> — thickened, waxy meibum that blocks secretion and starves the tear film of its lipid layer. Patients on non-PGA medications had significantly lower rates at 58.3%, confirming this isn't just an age-related finding. It's drug-specific gland destruction.</p>
+            <p class="research-cite">Mocan et al., Journal of Glaucoma, 2016</p>
+          </div>
+
+          <div class="research-card">
+            <p class="research-num">02</p>
+            <h3>Preservative Toxicity Accelerates the Damage</h3>
+            <p>Benzalkonium chloride — the most common preservative in glaucoma drops — acts as an accelerant. BAK promotes drug penetration past the conjunctival surface and into the tarsal plate where meibomian glands sit, effectively delivering a toxic payload deeper into tissue that would otherwise resist it.</p>
+            <p>The damage isn't theoretical and it isn't slow. <span class="research-stat">Statistically significant meibomian gland loss and elevated meibum scores appeared after just 9 months of treatment</span> in both preserved and preservative-free PGA groups. Switching to preservative-free formulations helps, but doesn't eliminate the problem.</p>
+            <p class="research-cite">Ha et al., PMC, 2019</p>
+          </div>
+
+          <div class="research-card">
+            <p class="research-num">03</p>
+            <h3>Every Additional Drop Compounds the Risk</h3>
+            <p>Glaucoma rarely stays on monotherapy forever. As the disease progresses, medications stack. And every additional bottle compounds the ocular surface damage in a clear dose-response relationship.</p>
+            <p>In a study of over 10,000 glaucoma patients, the odds of developing dry eye disease increased with each medication added: <span class="research-stat">1.23x with two drugs, 1.63x with three, and 2.60x with four</span>. The patients on the most drops — your most advanced, most at-risk glaucoma patients — are the ones suffering the most surface disease.</p>
+            <p class="research-cite">Ocular Surface Disease prevalence study, N=10,325 — Singh et al., PMC, 2023</p>
+          </div>
+
+          <div class="research-card">
+            <p class="research-num">04</p>
+            <h3>Surgery Doesn't Reset the Clock</h3>
+            <p>Even when patients graduate from drops to surgical intervention, the ocular surface doesn't bounce back on its own. <span class="research-stat">Trabeculectomy is associated with persistent ocular surface signs related to dry eye disease</span>, and while reducing medication burden post-surgery can offer some relief, years of cumulative gland damage don't reverse without direct treatment.</p>
+            <p>MIGS procedures spare the conjunctiva but still leave patients with whatever meibomian gland atrophy the drops already caused. The glands that were lost during medical therapy stay lost — unless you intervene.</p>
+            <p class="research-cite">Singh et al., PMC, 2023; Frontiers in Ophthalmology, 2023</p>
+          </div>
+        </div>
+
+        <div class="research-bottom-line">
+          <h3>The bottom line</h3>
+          <p>Glaucoma therapy is a sustained assault on the meibomian glands. It starts within the first year, worsens with every added medication, and persists even after surgery. The patients sitting in your clinic right now — the ones who tell you their drops burn, the ones who quietly stop using them, the ones whose visual fields look inconsistent because their corneal surface is wrecked — they all have the same underlying problem. And it's treatable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="solution" class="section-light">
+      <div class="section-inner">
+        <p class="section-eyebrow">The Envision Answer</p>
+        <h2 class="section-headline">Drug-free relief. In-office revenue.</h2>
+        <p class="section-body">Envision treats the root cause of iatrogenic dry eye with RF and IPL, offering your glaucoma patients a drug-free pathway while generating a new cash-pay revenue stream.</p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <p class="feature-label">Forma-I</p>
+            <h3 class="feature-title">Restore Gland Function</h3>
+            <p class="feature-desc">Bipolar RF heats and liquefies clogged meibomian gland secretions, restoring natural oil production and tear film stability.</p>
+          </div>
+          <div class="feature-card">
+            <p class="feature-label">Lumecca-I</p>
+            <h3 class="feature-title">Resolve Inflammation</h3>
+            <p class="feature-desc">IPL targets lid margin inflammation, ocular rosacea, and Demodex infestations caused by years of chronic topical therapy.</p>
+          </div>
+          <div class="feature-card">
+            <p class="feature-label">Revenue</p>
+            <h3 class="feature-title">Cash-Pay Upside</h3>
+            <p class="feature-desc">$400-700 per session, 4-session protocol. Diversify beyond surgical reimbursement with a new service line your patients need.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screening" class="section-dark">
+      <div class="section-inner">
+        <p class="section-eyebrow">Screening Protocol</p>
+        <h2 class="section-headline">How to Screen Glaucoma Patients<br>for Dry Eye Disease</h2>
+
+        <div class="screening-stat-banner">
+          <div class="stat-num">87%</div>
+          <p>of dry eye patients are completely asymptomatic. They won't volunteer symptoms. You have to go looking for it. These three tests integrate into the existing glaucoma workup without adding significant chair time.</p>
+        </div>
+
+        <div class="screening-stat-banner" style="border-left: 3px solid var(--blue);">
+          <div class="stat-num" style="font-size: 40px; color: var(--text-dark);">5-7 min</div>
+          <p><strong>Total screening time.</strong> All three tests combined. Technician-performed. Fits into the pre-testing sequence your glaucoma patients are already doing alongside OCT and visual fields.</p>
+        </div>
+
+        <div class="screening-tests">
+
+          <div class="screening-test">
+            <div class="test-meta">
+              <p class="test-num">Test 1</p>
+              <h3 class="test-name">Meibography</h3>
+              <p class="test-time">2-3 min  /  Technician-performed</p>
+            </div>
+            <div class="test-body">
+              <p>The single most important diagnostic you can add. Meibography uses infrared imaging to photograph the meibomian glands through the eyelid, producing a direct visualization of gland architecture — including dropout, truncation, and atrophy.</p>
+              <p><strong>Why it matters for glaucoma:</strong> The PGA and BAK damage documented in the literature manifests as structural gland loss that meibography captures clearly. A patient on latanoprost for three years might have zero complaints but show 50-60% gland dropout on imaging. Without meibography, you'd never know until the damage is irreversible.</p>
+              <p><strong>Why it converts patients:</strong> Numbers like osmolarity scores mean nothing to patients. But when you show someone an image of their glands next to a healthy set of glands, and they can see the gaps and atrophy with their own eyes, the conversation changes entirely. Patients who see their own meibography images are far more willing to commit to treatment.</p>
+              <p><strong>Equipment options:</strong></p>
+              <ul class="equipment-list">
+                <li><strong>TopCon TERA</strong> — Best overall value. Includes meibography, NIKBUT, lipid layer analysis, and tear meniscus height in one device with a built-in Wratten filter for fluorescein photos and video.</li>
+                <li><strong>TopCon SL-S701</strong> — Integrates directly into the slit lamp with built-in software and live monitor display. Show patients their gland expression in real time.</li>
+                <li><strong>MeiboVue & QuikVue</strong> — Entry-level, inexpensive option that still provides meibography and fluorescein photo/video. Good starting point for practices testing the waters.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="screening-test">
+            <div class="test-meta">
+              <p class="test-num">Test 2</p>
+              <h3 class="test-name">Non-Invasive Keratographic Breakup Time</h3>
+              <p class="test-time">Under 1 min  /  Automated</p>
+            </div>
+            <div class="test-body">
+              <p>NIKBUT measures how quickly the tear film destabilizes after a blink without touching the eye or instilling any dye. A projected ring pattern reflects off the tear film and the device records how many seconds until the pattern distorts.</p>
+              <p><strong>Why it matters:</strong> A normal TBUT is 10+ seconds. The PHACO study found 63% of cataract patients had TBUT of 5 seconds or less — and glaucoma patients on chronic drops are likely worse. NIKBUT gives you a quantifiable, repeatable number that tracks treatment progress over time. It's also non-invasive, meaning it doesn't disrupt the tear film the way fluorescein TBUT does, so you get a truer baseline reading.</p>
+              <p><strong>How it's used clinically:</strong> Run NIKBUT at the initial screening, then repeat after the treatment protocol is complete. The before-and-after comparison is powerful both for clinical documentation and for showing the patient their improvement.</p>
+            </div>
+          </div>
+
+          <div class="screening-test">
+            <div class="test-meta">
+              <p class="test-num">Test 3</p>
+              <h3 class="test-name">Fluorescein Staining with Photo/Video</h3>
+              <p class="test-time">2-3 min  /  Includes photo capture</p>
+            </div>
+            <div class="test-body">
+              <p>Instill fluorescein dye and examine the corneal surface under cobalt blue light. Positive staining reveals superficial punctate keratopathy (SPK) — dead or damaged epithelial cells on the corneal surface that indicate active ocular surface disease.</p>
+              <p><strong>Why it matters for glaucoma:</strong> The chronic inflammatory insult from preserved drops produces corneal surface damage that fluorescein makes visible. This is the same test glaucoma specialists already use during routine exams — the difference is photographing and documenting it systematically rather than just noting "trace SPK" and moving on.</p>
+              <p><strong>Why it converts patients:</strong> Showing a patient a vivid fluorescein photograph of green-staining dots all over their cornea and explaining that those are damaged cells from their drops is a direct, visual conversation. The TopCon SL-S701 is recommended for this because its built-in yellow filter highlights SPK vividly and can demonstrate findings in real time on a monitor.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="research-bottom-line">
+          <h3>The screening identifies. The images sell.</h3>
+          <p>The treatment happens at a separate visit (or same day if the schedule allows), performed primarily by a technician with the doctor stepping in only for 5 minutes of manual gland expression.</p>
+        </div>
+
+        <div class="screening-callout" style="margin-top: 32px;">
+          <p>"In glaucoma, we treat early to prevent optic nerve damage. In macular degeneration, we treat early to prevent vision loss. With dry eye, we should do the same — treat early for the best long-term outcomes."</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="conversion" class="section-light">
+      <div class="section-inner">
+        <p class="section-eyebrow">Patient Talking Points</p>
+        <h2 class="section-headline">What to Tell Your Patients</h2>
+        <p class="research-intro">Three conversations that move patients from unaware to committed. Each reframes dry eye treatment as essential to their glaucoma care — not a separate problem.</p>
+
+        <div class="feature-grid">
+          <div class="feature-card" style="background: var(--white); border: 1px solid rgba(0,0,0,0.06);">
+            <p class="feature-label">Talking Point 1</p>
+            <h3 class="feature-title">"Your Drops Are Working Against Each Other"</h3>
+            <p class="feature-desc" style="line-height: 1.57;">Your glaucoma drops are destroying the oil glands in your eyelids. The preservatives harden the oils your tear film needs, so tears evaporate too fast and your eyes burn. That burning is exactly why patients start skipping drops.</p>
+            <p class="feature-desc" style="line-height: 1.57; margin-top: 10px;">A study of 10,000+ patients found dry eye severity directly predicts medication non-compliance. Treating the gland damage doesn't compete with glaucoma care — <strong style="color: var(--text-dark);">it makes your glaucoma care actually work.</strong></p>
+          </div>
+
+          <div class="feature-card" style="background: var(--white); border: 1px solid rgba(0,0,0,0.06);">
+            <p class="feature-label">Talking Point 2</p>
+            <h3 class="feature-title">"We Need to Protect What's Left"</h3>
+            <p class="feature-desc" style="line-height: 1.57;">Meibomian glands don't regenerate. Once gone, they're gone — the same irreversible loss as your optic nerve. On imaging, we can see exactly how much gland structure you still have and how much has been lost.</p>
+            <p class="feature-desc" style="line-height: 1.57; margin-top: 10px;">As few as five functioning lower-lid glands can maintain a healthy tear film. Most long-term drop users still have salvageable tissue — <strong style="color: var(--text-dark);">but that window narrows every year without intervention.</strong></p>
+          </div>
+
+          <div class="feature-card" style="background: var(--white); border: 1px solid rgba(0,0,0,0.06);">
+            <p class="feature-label">Talking Point 3</p>
+            <h3 class="feature-title">"This Directly Improves Your Glaucoma Outcomes"</h3>
+            <p class="feature-desc" style="line-height: 1.57;">An unhealthy surface compromises the measurements your entire treatment plan depends on. Irregular corneas make tonometry unreliable — pressure could read artificially high or low, meaning medication and surgical decisions are based on bad data.</p>
+            <p class="feature-desc" style="line-height: 1.57; margin-top: 10px;">If surgery is on the table, the stakes go higher: chronic inflammation is linked to bleb failure, untreated lid disease raises infection risk, and unstable tear film throws off lens calculations. <strong style="color: var(--text-dark);">Four sessions over eight weeks gives your surgeon a stable surface to work with.</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="implementation" class="section-dark">
+      <div class="section-inner">
+        <p class="section-eyebrow">Implementation</p>
+        <h2 class="section-headline">Zero Minutes Added to<br>the Surgeon's Day</h2>
+        <p class="research-intro">The entire program runs beneath the surgeon — staffed by an OD and technicians, requiring nothing from the MD except a two-sentence referral.</p>
+
+        <!-- Flowchart -->
+        <div class="flow">
+          <div class="flow-step">
+            <p class="flow-who">Technician</p>
+            <p class="flow-title">Screen During Pre-Test</p>
+            <p class="flow-desc">Meibography + NIKBUT added to existing OCT and visual field sequence. Flags candidates before the surgeon walks in.</p>
+            <p class="flow-time">3-4 min added</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">Surgeon (MD)</p>
+            <p class="flow-title">15-Second Warm Referral</p>
+            <p class="flow-desc">"Your glaucoma is stable, but your drops are affecting your oil glands. I want you to see our dry eye team before it gets worse."</p>
+            <p class="flow-time">15 seconds</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">OD</p>
+            <p class="flow-title">Consult & Enroll</p>
+            <p class="flow-desc">Reviews imaging with patient, explains the connection between drops and gland damage, presents treatment plan. The images sell the treatment.</p>
+            <p class="flow-time">15-20 min</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">Tech + OD</p>
+            <p class="flow-title">Treat (x4 Sessions)</p>
+            <p class="flow-desc">Tech performs RF (20 min) and IPL (5-10 min). OD does gland expression (5 min). Every 2-4 weeks.</p>
+            <p class="flow-time">~30 min/session</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">OD</p>
+            <p class="flow-title">Report Back</p>
+            <p class="flow-desc">Post-treatment assessment with before/after imaging. Summary sent to surgeon's chart. Builds confidence, increases referrals.</p>
+            <p class="flow-time">15 min</p>
+          </div>
+        </div>
+
+        <!-- Role breakdown -->
+        <div class="role-grid">
+          <div class="role-card">
+            <p class="feature-label">The Surgeon</p>
+            <h3>Does one thing.</h3>
+            <ul>
+              <li>Sees flagged meibography in chart</li>
+              <li>Makes 15-second warm referral</li>
+              <li>Never sees patient for dry eye</li>
+              <li>Never performs a treatment</li>
+              <li>Results appear in chart automatically</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <p class="feature-label">The OD</p>
+            <h3>Owns the patient relationship.</h3>
+            <ul>
+              <li>Runs initial consult with imaging</li>
+              <li>Enrolls patient in 4-session protocol</li>
+              <li>Performs manual gland expression (5 min)</li>
+              <li>Tracks meibum quality session-over-session</li>
+              <li>Sends before/after summary to surgeon</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <p class="feature-label">The Technicians</p>
+            <h3>Handle the bulk of treatment.</h3>
+            <ul>
+              <li>Run screening diagnostics during pre-test</li>
+              <li>Perform Forma-I RF treatment (20 min)</li>
+              <li>Perform Lumecca-I IPL therapy (5-10 min)</li>
+              <li>Dispense home care kits (retail revenue)</li>
+              <li>Trained quickly, device guides in real time</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Why it works -->
+        <h3 style="font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px; color: var(--text-dark); margin-top: 56px; margin-bottom: 4px;">Why This Model Works</h3>
+
+        <div class="why-grid">
+          <div class="why-item">
+            <h4>Patients already exist</h4>
+            <p>No marketing spend. 82% of the glaucoma panel has treatable MGD. The pipeline is the existing schedule.</p>
+          </div>
+          <div class="why-item">
+            <h4>Visits don't compete</h4>
+            <p>Treatment sessions book between surgical cases or on non-OR days. The lane operates independently.</p>
+          </div>
+          <div class="why-item">
+            <h4>Internal referral converts</h4>
+            <p>When the glaucoma surgeon says "see our team," the patient walks down the hall. No records transfer, no new relationship to build.</p>
+          </div>
+          <div class="why-item">
+            <h4>Scheduling compounds</h4>
+            <p>2 patients/week = 8 treatment appointments created. By month three the calendar fills itself. Patients return every 2-4 weeks, not annually.</p>
+          </div>
+          <div class="why-item">
+            <h4>Zero consumable costs</h4>
+            <p>No replacement handpieces, cartridges, or disposable tips. Adding an extra session for a stubborn case doesn't eat into margin.</p>
+          </div>
+          <div class="why-item">
+            <h4>Surgeon gets better outcomes</h4>
+            <p>More accurate IOP readings, stable tear films, better biometry for MIGS, lower bleb failure risk, more compliant patients.</p>
+          </div>
+        </div>
+
+        <div class="screening-callout" style="margin-top: 40px;">
+          <p>The surgeon doesn't build it. Doesn't run it. Doesn't staff it. They refer into it, and their team does the rest. The result: a new six-figure revenue stream without adding a minute to the MD's schedule.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="roi" class="section-light">
+      <div class="section-inner">
+        <p class="section-eyebrow">ROI</p>
+        <h2 class="section-headline">The Financial Case</h2>
+        <p class="calc-context">Treatment packages range from $900 (blepharitis/chalazia) to $3,500 (severe dry eye IPL+RF). The platform generates revenue across dry eye and periorbital aesthetics from a single device. Morpheus8 adds $262.50/series in consumables; Forma-I and Lumecca-I cost nothing per use.</p>
+
+        <!-- Scenario cards from Dr. Walia -->
+        <div class="calc-layout">
+
+          <!-- Inputs -->
+          <div class="calc-inputs">
+            <div class="calc-input-group">
+              <label>Select your growth scenario</label>
+              <div class="calc-toggle" id="scenario-toggle" style="flex-direction: column; border-radius: 12px;">
+                <button data-scenario="intro" style="border-radius: 12px 12px 0 0; border-bottom: 1px solid rgba(0,0,0,0.06); border-right: none; text-align: left; padding: 14px 16px;">
+                  <span style="display:block; font-weight:600; color: var(--text-dark);">Introductory</span>
+                  <span style="display:block; font-size:11px; color: var(--text-tertiary); margin-top:2px;">~1 treatment/week</span>
+                </button>
+                <button data-scenario="conservative" class="active" style="border-bottom: 1px solid rgba(0,0,0,0.06); border-right: none; text-align: left; padding: 14px 16px;">
+                  <span style="display:block; font-weight:600; color: var(--text-dark);">Conservative</span>
+                  <span style="display:block; font-size:11px; color: var(--text-tertiary); margin-top:2px;">5.5 treatments/week</span>
+                </button>
+                <button data-scenario="moderate" style="border-bottom: 1px solid rgba(0,0,0,0.06); border-right: none; text-align: left; padding: 14px 16px;">
+                  <span style="display:block; font-weight:600; color: var(--text-dark);">Moderate</span>
+                  <span style="display:block; font-size:11px; color: var(--text-tertiary); margin-top:2px;">7.25 treatments/week · 1.45/day</span>
+                </button>
+                <button data-scenario="aggressive" style="border-radius: 0 0 12px 12px; border-right: none; text-align: left; padding: 14px 16px;">
+                  <span style="display:block; font-weight:600; color: var(--text-dark);">Aggressive</span>
+                  <span style="display:block; font-size:11px; color: var(--text-tertiary); margin-top:2px;">10.5 treatments/week · 2.1/day</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Treatment mix preview -->
+            <div class="calc-input-group">
+              <label>Sample treatment mix</label>
+              <div id="treatment-mix" style="font-size: 12px; color: var(--text-secondary); line-height: 1.7;"></div>
+            </div>
+          </div>
+
+          <!-- Outputs -->
+          <div class="calc-outputs">
+            <div class="calc-card">
+              <p class="calc-card-label">Treatments / month</p>
+              <p class="calc-card-num" id="out-monthly-tx">22</p>
+            </div>
+            <div class="calc-card">
+              <p class="calc-card-label">Monthly revenue</p>
+              <p class="calc-card-num" id="out-monthly-rev">$50,900</p>
+            </div>
+            <div class="calc-card">
+              <p class="calc-card-label">Months to recoup investment</p>
+              <p class="calc-card-num" id="out-payback" style="font-size: 36px;">3.2</p>
+            </div>
+            <div class="calc-card full-width" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0; background: none; border: none;">
+              <div class="calc-card hero-card" style="margin: 0;">
+                <p class="calc-card-label">Year 1 Profit</p>
+                <p class="calc-card-num" id="out-year1">$565,290</p>
+              </div>
+              <div class="calc-card hero-card" style="background: var(--blue); margin: 0;">
+                <p class="calc-card-label">3-Year Profit</p>
+                <p class="calc-card-num" id="out-year3">$1,695,870</p>
+                <p class="calc-card-sub">Based on consistent volume at selected scenario level</p>
+              </div>
+            </div>
+
+            <!-- Compounding chart -->
+            <div class="compound-chart">
+              <p class="calc-card-label">Revenue growth by scenario</p>
+              <div class="compound-bars">
+                <div class="compound-bar-group">
+                  <div class="compound-bar-value" id="bar-val-1">$7K</div>
+                  <div class="compound-bar" id="bar-1" style="height: 8%; background: rgba(0,113,227,0.3);"></div>
+                  <div class="compound-bar-label">Intro</div>
+                </div>
+                <div class="compound-bar-group">
+                  <div class="compound-bar-value" id="bar-val-2">$51K</div>
+                  <div class="compound-bar" id="bar-2" style="height: 56%; background: rgba(0,113,227,0.5);"></div>
+                  <div class="compound-bar-label">Conservative</div>
+                </div>
+                <div class="compound-bar-group">
+                  <div class="compound-bar-value" id="bar-val-3">$83K</div>
+                  <div class="compound-bar" id="bar-3" style="height: 92%; background: rgba(0,113,227,0.75);"></div>
+                  <div class="compound-bar-label">Moderate</div>
+                </div>
+                <div class="compound-bar-group">
+                  <div class="compound-bar-value" id="bar-val-4">$90K</div>
+                  <div class="compound-bar" id="bar-4" style="height: 100%;"></div>
+                  <div class="compound-bar-label">Aggressive</div>
+                </div>
+              </div>
+              <p class="calc-card-sub" style="margin-top: 12px;">Monthly revenue by scenario. Each step adds treatments across dry eye, periorbital, and aesthetic categories.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pricing reference -->
+        <div class="calc-assumptions" style="margin-top: 32px;">
+          <h4>Platform Treatment Menu &amp; Pricing</h4>
+          <ul style="grid-template-columns: 1fr 1fr;">
+            <li><strong>Dry Eye IPL+RF (Severe):</strong> $3,500/pkg</li>
+            <li><strong>Dry Eye IPL+RF (Moderate):</strong> $3,000/pkg</li>
+            <li><strong>Dry Eye IPL+RF (Standard):</strong> $2,500/pkg</li>
+            <li><strong>RF Bulk Heating/MGD:</strong> $1,600/pkg</li>
+            <li><strong>Blepharitis/Demodex:</strong> $900</li>
+            <li><strong>Chalazia/Stye:</strong> $900</li>
+            <li><strong>Ocular Rosacea/IPL MGD:</strong> $1,000</li>
+            <li><strong>Periorbital Tightening:</strong> $1,000</li>
+            <li><strong>Non-Surgical Bleph (Morpheus8):</strong> $1,755</li>
+            <li><strong>Face Remodeling (Morpheus8):</strong> $2,500</li>
+            <li><strong>Face &amp; Neck (Morpheus8):</strong> $3,000</li>
+            <li><strong>Photofacial (Lumecca):</strong> $1,200</li>
+          </ul>
+        </div>
+
+
+      </div>
+    </section>
+
+    <section class="section-cta">
+      <div class="section-inner">
+        <h2 class="section-headline">Turn iatrogenic dry eye<br>into a revenue opportunity.</h2>
+        <p class="section-body">Your glaucoma patients are already suffering. Envision gives them relief and gives you a new business line.</p>
+        <a href="#" class="cta-link">Talk to a specialist</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ════════════════════════════════════ -->
+  <!-- CATARACT / REFRACTIVE -->
+  <!-- ════════════════════════════════════ -->
+  <div id="cataract" class="specialty-content">
+
+    <section id="cat-challenge" class="section-dark">
+      <div class="section-inner">
+        <p class="section-eyebrow">Opportunity</p>
+        <h2 class="section-headline">Dry Eye Is Sabotaging Your<br>Surgical Outcomes Right Now</h2>
+        <p class="research-intro">The majority of your cataract patients have undiagnosed ocular surface disease. It's distorting their measurements before surgery and wrecking their comfort after. Every untreated case is a risk to your outcomes, your premium IOL conversion rate, and your reputation.</p>
+
+        <div class="research-grid">
+          <div class="research-card">
+            <p class="research-num">01</p>
+            <h3>The Prevalence Is Staggering</h3>
+            <p><span class="research-stat">50-70% of patients presenting for cataract surgery have signs of dry eye disease.</span> Most are asymptomatic — they won't tell you about it. The PHACO study found 63% had TBUT of 5 seconds or less, and 77% had meibomian gland dysfunction. This isn't a subset of your patients. It's the majority of your surgical volume.</p>
+            <p class="research-cite">PHACO Study; Trattler et al., Journal of Cataract & Refractive Surgery</p>
+          </div>
+
+          <div class="research-card">
+            <p class="research-num">02</p>
+            <h3>Bad Surface = Bad Biometry</h3>
+            <p>An irregular tear film distorts keratometry and topography readings. <span class="research-stat">IOL power calculations built on unstable measurements lead to refractive surprises</span> — the #1 driver of patient dissatisfaction after cataract surgery. Premium IOL patients paying $2,000-4,000 out of pocket expect perfection. A dry ocular surface makes that impossible to deliver consistently.</p>
+            <p class="research-cite">Epitropoulos et al., Journal of Cataract & Refractive Surgery, 2015</p>
+          </div>
+
+          <div class="research-card">
+            <p class="research-num">03</p>
+            <h3>Surgery Makes It Worse</h3>
+            <p>Cataract surgery itself damages the ocular surface. The microscope light, corneal incisions, and post-op drop regimens all contribute to <span class="research-stat">worsened dry eye symptoms that peak at 1-3 months post-op</span> — exactly when patients are forming their opinion of their surgical outcome. Unhappy post-op patients don't refer friends. They leave negative reviews.</p>
+            <p class="research-cite">Cho & Kim, BMC Ophthalmology, 2020</p>
+          </div>
+
+          <div class="research-card">
+            <p class="research-num">04</p>
+            <h3>Premium IOL Conversions Are at Stake</h3>
+            <p>Surgeons hesitate to recommend multifocal or EDOF lenses to patients with ocular surface disease because the visual quality complaints will be attributed to the lens. <span class="research-stat">Treating DED pre-operatively expands the pool of patients eligible for premium IOLs</span> — each conversion worth $2,000-4,000 in additional revenue on top of the dry eye treatment fees.</p>
+            <p class="research-cite">Starr et al., Ophthalmology, 2019</p>
+          </div>
+        </div>
+
+        <div class="research-bottom-line">
+          <h3>The bottom line</h3>
+          <p>Every cataract surgeon is already performing surgery on dry eyes. The question isn't whether DED affects your outcomes — it does. The question is whether you're going to treat it systematically or keep absorbing the refractive surprises, the post-op complaints, and the premium IOL downgrades.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cat-solution" class="section-light">
+      <div class="section-inner">
+        <p class="section-eyebrow">The Envision Answer</p>
+        <h2 class="section-headline">Optimize the surface.<br>Perfect the outcome.</h2>
+        <p class="section-body">Envision stabilizes the ocular surface pre-operatively so your biometry is accurate, and treats surgery-induced DED post-operatively so your patients are comfortable. One platform across the entire surgical journey.</p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <p class="feature-label">Forma-I</p>
+            <h3 class="feature-title">Pre-Op Surface Optimization</h3>
+            <p class="feature-desc">Bipolar RF restores meibomian gland function and stabilizes the tear film before biometric readings. Stable keratometry means accurate IOL power calculations.</p>
+          </div>
+          <div class="feature-card">
+            <p class="feature-label">Lumecca-I</p>
+            <h3 class="feature-title">Reduce Inflammation Pre & Post</h3>
+            <p class="feature-desc">IPL calms lid margin inflammation and ocular rosacea before surgery, and accelerates surface recovery post-operatively when patients are most symptomatic.</p>
+          </div>
+          <div class="feature-card">
+            <p class="feature-label">Revenue</p>
+            <h3 class="feature-title">Unlock Premium IOL Conversions</h3>
+            <p class="feature-desc">Treating DED expands your multifocal/EDOF-eligible pool. Each premium conversion adds $2,000-4,000 on top of the $500/session dry eye treatment fees.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cat-screening" class="section-dark">
+      <div class="section-inner">
+        <p class="section-eyebrow">Screening Protocol</p>
+        <h2 class="section-headline">Screen Before You Measure.<br>Not After.</h2>
+
+        <p class="research-intro">Most practices take biometry at the first surgical evaluation. If anyone notices dry eye, it's after the fact. That sequence is backwards. The ASCRS preoperative OSD algorithm says it clearly: screen first, treat if needed, then measure. Every IOL calculation depends on a corneal surface reflecting light predictably.</p>
+
+        <div class="screening-stat-banner" style="border-left: 3px solid var(--blue);">
+          <div class="stat-num" style="font-size: 40px; color: var(--text-dark);">5-7 min</div>
+          <p><strong>Total screening time.</strong> All three tests. Technician-performed. Same visit as IOL Master and topography — just run them first.</p>
+        </div>
+
+        <div class="screening-tests">
+
+          <div class="screening-test">
+            <div class="test-meta">
+              <p class="test-num">Test 1</p>
+              <h3 class="test-name">Meibography</h3>
+              <p class="test-time">2-3 min / Technician-performed</p>
+            </div>
+            <div class="test-body">
+              <p>Infrared imaging of the meibomian gland architecture. In a cataract patient this serves two purposes: it identifies obstructive MGD that needs treatment, and it <strong>predicts whether the tear film will be stable enough to produce repeatable keratometry.</strong></p>
+              <p>A patient with 50% gland dropout is producing an oil-deficient tear film that evaporates unevenly across the cornea. Every time the keratometer fires, it's measuring a slightly different curvature depending on where the tear film has broken up.</p>
+              <p>Images go into the chart. The OD reviews them before any surgical measurements are finalized.</p>
+            </div>
+          </div>
+
+          <div class="screening-test">
+            <div class="test-meta">
+              <p class="test-num">Test 2</p>
+              <h3 class="test-name">NIKBUT</h3>
+              <p class="test-time">Under 1 min / Automated</p>
+            </div>
+            <div class="test-body">
+              <p><strong>This is the test that directly connects to surgical accuracy.</strong> NIKBUT measures how many seconds the tear film holds a stable surface after a blink. A healthy film holds 10+ seconds. The PHACO study found 63% of cataract patients were at 5 seconds or less.</p>
+              <p>Keratometry and topography require light to reflect cleanly. When the tear film breaks up in under 5 seconds, the measurement window is almost nonexistent. That variance translates directly into keratometric error → IOL power error → residual refractive error the patient notices every day.</p>
+              <p><strong>Clinical threshold:</strong> Under 5 seconds — defer measurements until surface is treated. Above 10 seconds — proceed with confidence. In between — clinical judgment, likely treat first.</p>
+            </div>
+          </div>
+
+          <div class="screening-test">
+            <div class="test-meta">
+              <p class="test-num">Test 3</p>
+              <h3 class="test-name">Fluorescein Staining</h3>
+              <p class="test-time">2-3 min / Includes photo</p>
+            </div>
+            <div class="test-body">
+              <p>Positive central corneal staining means the optical zone the patient sees through is damaged — that directly affects visual quality with any IOL, but <strong>especially multifocals and EDOF lenses that are already splitting light.</strong></p>
+              <p>The PHACO study found <strong>77% of cataract patients had positive corneal staining and 50% had central staining</strong> — directly over the visual axis. That's half the surgical population with active epithelial damage in the zone that matters most for premium IOL performance.</p>
+              <p>Photograph it. The image becomes critical when the OD explains why treatment needs to happen before surgery, not after.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="research-bottom-line">
+          <h3>Screen first. Treat. Then measure.</h3>
+          <p>The screening identifies which patients need surface optimization before their biometry can be trusted. Defer the IOL Master until the tear film is stable — it's the difference between confident surgical planning and a refractive surprise.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="cat-conversion" class="section-light">
+      <div class="section-inner">
+        <p class="section-eyebrow">Patient Talking Points</p>
+        <h2 class="section-headline">What Premium IOL Patients<br>Need to Hear</h2>
+        <p class="research-intro">Three conversations that reframe surface treatment as protecting a $4,000 investment — not an optional add-on.</p>
+
+        <div class="feature-grid">
+          <div class="feature-card" style="background: var(--white); border: 1px solid rgba(0,0,0,0.06);">
+            <p class="feature-label">Talking Point 1</p>
+            <h3 class="feature-title">"Your Tears Are the First Lens Light Passes Through"</h3>
+            <p class="feature-desc" style="line-height: 1.57;">Light doesn't hit your premium IOL first — it hits your tear film. When that film breaks up every few seconds, light scatters before it ever reaches the implant. Multifocal lenses split light into multiple focus points and need every photon they can get. A disrupted surface steals contrast, causes fluctuating vision, and produces halos patients blame on the lens.</p>
+            <p class="feature-desc" style="line-height: 1.57; margin-top: 10px;"><strong style="color: var(--text-dark);">The lens was never the problem. The surface was.</strong> Four sessions stabilize it before measurements and keep it clean after surgery.</p>
+          </div>
+
+          <div class="feature-card" style="background: var(--white); border: 1px solid rgba(0,0,0,0.06);">
+            <p class="feature-label">Talking Point 2</p>
+            <h3 class="feature-title">"Surgery Will Make This Worse If We Don't Act Now"</h3>
+            <p class="feature-desc" style="line-height: 1.57;">Your eyes feel fine, but testing shows blocked glands and an unstable tear film. Cataract surgery cuts corneal nerves that regulate tear production, the microscope light dries the surface, and post-op drops contain preservatives that stress it further. Over a third of patients with no dry eye before surgery develop it afterward.</p>
+            <p class="feature-desc" style="line-height: 1.57; margin-top: 10px;"><strong style="color: var(--text-dark);">Treating now means faster recovery, fewer symptoms, and a lens that performs as designed from day one.</strong></p>
+          </div>
+
+          <div class="feature-card" style="background: var(--white); border: 1px solid rgba(0,0,0,0.06);">
+            <p class="feature-label">Talking Point 3</p>
+            <h3 class="feature-title">"You're Protecting a $4,000 Decision"</h3>
+            <p class="feature-desc" style="line-height: 1.57;">The premium upgrade runs $3,000-5,000 per eye. The treatment protocol is ~$2,000 — roughly 10-15% of that investment. If measurements are off because the tear film was unstable, the lens power might miss. That means residual blur requiring glasses anyway, or a lens exchange — more time, more recovery, more cost.</p>
+            <p class="feature-desc" style="line-height: 1.57; margin-top: 10px;"><strong style="color: var(--text-dark);">Four sessions. Thirty minutes each. That's the foundation the entire investment is built on.</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cat-implementation" class="section-dark">
+      <div class="section-inner">
+        <p class="section-eyebrow">Implementation</p>
+        <h2 class="section-headline">Zero Impact on the<br>OR Schedule</h2>
+        <p class="research-intro">The surgeon's concern: every week in dry eye treatment is a week not on the surgical schedule. The reality: patients with untreated OSD who get premium IOLs and end up unhappy consume far more time in complaint visits and lens exchanges than 8 weeks of pre-op optimization ever would.</p>
+
+        <!-- Timeline flowchart -->
+        <div class="flow">
+          <div class="flow-step">
+            <p class="flow-who">Technician</p>
+            <p class="flow-title">Screen at Cataract Eval</p>
+            <p class="flow-desc">Meibography + NIKBUT added to IOL Master and topography pre-testing. Flags OSD before surgeon enters.</p>
+            <p class="flow-time">Week 0</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">Surgeon</p>
+            <p class="flow-title">One-Sentence Referral</p>
+            <p class="flow-desc">"Before final measurements, I want our surface team to prepare your eyes. This gives us the most accurate lens calculation."</p>
+            <p class="flow-time">15 seconds</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">OD</p>
+            <p class="flow-title">Consult & Enroll</p>
+            <p class="flow-desc">Reviews imaging, frames treatment as pre-surgical prep. Enrolls patient in 4-session protocol.</p>
+            <p class="flow-time">Week 1</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">Tech + OD</p>
+            <p class="flow-title">4 Treatment Sessions</p>
+            <p class="flow-desc">RF (20 min) + expression (5 min) + IPL (5-10 min). Spaced 2-4 weeks apart based on response.</p>
+            <p class="flow-time">Weeks 2-14</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">OD → Surgeon</p>
+            <p class="flow-title">Clear & Hand Back</p>
+            <p class="flow-desc">OD repeats diagnostics, clears surface for biometry. Final measurements on a stable cornea. Surgery scheduled.</p>
+            <p class="flow-time">Weeks 15-17</p>
+          </div>
+        </div>
+
+        <!-- Role breakdown -->
+        <div class="role-grid">
+          <div class="role-card">
+            <p class="feature-label">The Surgeon</p>
+            <h3>Makes one referral. Gets a stable surface.</h3>
+            <ul>
+              <li>Sees OSD flagged in pre-testing</li>
+              <li>Frames treatment as part of surgical prep</li>
+              <li>Never consults, treats, or adjusts protocol</li>
+              <li>Gets the patient back when surface is ready</li>
+              <li>Operates on reliable biometry</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <p class="feature-label">The OD</p>
+            <h3>Owns the surface optimization program.</h3>
+            <ul>
+              <li>Runs dry eye consultation (15-20 min)</li>
+              <li>Manages 4-session treatment protocol</li>
+              <li>Performs gland expression (5 min/session)</li>
+              <li>Clears surface and sends summary to chart</li>
+              <li>Manages post-op DED flares (second revenue event)</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <p class="feature-label">The Technicians</p>
+            <h3>Screen, treat, and coordinate.</h3>
+            <ul>
+              <li>Add meibography + NIKBUT to cataract pre-testing</li>
+              <li>Perform Forma-I RF treatment (20 min)</li>
+              <li>Perform Lumecca-I IPL therapy (5-10 min)</li>
+              <li>Dispense home care kits (retail revenue)</li>
+              <li>Coordinate final biometry with surgical scheduler</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Why it works for cataract -->
+        <h3 style="font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px; color: var(--text-dark); margin-top: 56px; margin-bottom: 4px;">Why This Makes the Practice More Profitable</h3>
+
+        <div class="why-grid">
+          <div class="why-item">
+            <h4>Pre-surgical revenue</h4>
+            <p>$2,000-2,800 per premium IOL patient in treatment fees — generated before surgery happens. Doesn't compete with surgical fees.</p>
+          </div>
+          <div class="why-item">
+            <h4>Protects premium IOL revenue</h4>
+            <p>Fewer unhappy multifocals, fewer exchanges, fewer "I paid $4K and can't see" conversations. Surface optimization reduces the outcomes that erode your highest-margin service.</p>
+          </div>
+          <div class="why-item">
+            <h4>Captures post-op patients</h4>
+            <p>37% develop new-onset DED after surgery. Without an internal program, those patients leave for an outside OD. Post-op treatment is a second revenue event you'd otherwise lose.</p>
+          </div>
+          <div class="why-item">
+            <h4>Increases premium IOL adoption</h4>
+            <p>Surgeons hesitate to recommend multifocals when they've had bad outcomes. Confidence in surface optimization means more upgrade recommendations per surgical slot.</p>
+          </div>
+          <div class="why-item">
+            <h4>Runs during the existing wait</h4>
+            <p>Most practices have a 4-8 week wait to surgery anyway. The protocol runs concurrently — patients aren't waiting longer, they're using the wait productively.</p>
+          </div>
+          <div class="why-item">
+            <h4>Zero consumable costs</h4>
+            <p>Adding an extra session for a stubborn surface before clearing for surgery costs nothing beyond staff time. Critical when the stakes are a wrong lens power.</p>
+          </div>
+        </div>
+
+        <div class="screening-callout" style="margin-top: 40px;">
+          <p>The surgeon doesn't build it, run it, or delay their schedule for it. They make one referral, their team handles the rest, and the patient shows up for surgery with the best possible surface to operate on.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="cat-roi" class="section-light">
+      <div class="section-inner">
+        <p class="section-eyebrow">ROI</p>
+        <h2 class="section-headline">The Financial Case</h2>
+        <p class="calc-context">Treatment packages range from $900 (blepharitis/chalazia) to $3,500 (severe dry eye IPL+RF). The platform generates revenue across dry eye and periorbital aesthetics from a single device. Morpheus8 adds $262.50/series in consumables; Forma-I and Lumecca-I cost nothing per use.</p>
+
+        <div class="calc-layout">
+
+          <div class="calc-inputs">
+            <div class="calc-input-group">
+              <label>Select your growth scenario</label>
+              <div class="calc-toggle cat-scenario-toggle" style="flex-direction: column; border-radius: 12px;">
+                <button data-scenario="intro" style="border-radius: 12px 12px 0 0; border-bottom: 1px solid rgba(0,0,0,0.06); border-right: none; text-align: left; padding: 14px 16px;">
+                  <span style="display:block; font-weight:600; color: var(--text-dark);">Introductory</span>
+                  <span style="display:block; font-size:11px; color: var(--text-tertiary); margin-top:2px;">~1 treatment/week</span>
+                </button>
+                <button data-scenario="conservative" class="active" style="border-bottom: 1px solid rgba(0,0,0,0.06); border-right: none; text-align: left; padding: 14px 16px;">
+                  <span style="display:block; font-weight:600; color: var(--text-dark);">Conservative</span>
+                  <span style="display:block; font-size:11px; color: var(--text-tertiary); margin-top:2px;">5.5 treatments/week</span>
+                </button>
+                <button data-scenario="moderate" style="border-bottom: 1px solid rgba(0,0,0,0.06); border-right: none; text-align: left; padding: 14px 16px;">
+                  <span style="display:block; font-weight:600; color: var(--text-dark);">Moderate</span>
+                  <span style="display:block; font-size:11px; color: var(--text-tertiary); margin-top:2px;">7.25 treatments/week · 1.45/day</span>
+                </button>
+                <button data-scenario="aggressive" style="border-radius: 0 0 12px 12px; border-right: none; text-align: left; padding: 14px 16px;">
+                  <span style="display:block; font-weight:600; color: var(--text-dark);">Aggressive</span>
+                  <span style="display:block; font-size:11px; color: var(--text-tertiary); margin-top:2px;">10.5 treatments/week · 2.1/day</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-input-group">
+              <label>Sample treatment mix</label>
+              <div id="cat-treatment-mix" style="font-size: 12px; color: var(--text-secondary); line-height: 1.7;"></div>
+            </div>
+          </div>
+
+          <div class="calc-outputs">
+            <div class="calc-card">
+              <p class="calc-card-label">Treatments / month</p>
+              <p class="calc-card-num" id="cat-out-monthly-tx">22</p>
+            </div>
+            <div class="calc-card">
+              <p class="calc-card-label">Monthly revenue</p>
+              <p class="calc-card-num" id="cat-out-monthly-rev">$50,900</p>
+            </div>
+            <div class="calc-card">
+              <p class="calc-card-label">Months to recoup investment</p>
+              <p class="calc-card-num" id="cat-out-payback" style="font-size: 36px;">3.2</p>
+            </div>
+            <div class="calc-card full-width" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0; background: none; border: none;">
+              <div class="calc-card hero-card" style="margin: 0;">
+                <p class="calc-card-label">Year 1 Profit</p>
+                <p class="calc-card-num" id="cat-out-year1">$565,290</p>
+              </div>
+              <div class="calc-card hero-card" style="background: var(--blue); margin: 0;">
+                <p class="calc-card-label">3-Year Profit</p>
+                <p class="calc-card-num" id="cat-out-year3">$1,695,870</p>
+                <p class="calc-card-sub">Based on consistent volume at selected scenario level</p>
+              </div>
+            </div>
+
+            <div class="compound-chart">
+              <p class="calc-card-label">Revenue growth by scenario</p>
+              <div class="compound-bars">
+                <div class="compound-bar-group">
+                  <div class="compound-bar-value" id="cat-bar-val-1">$7K</div>
+                  <div class="compound-bar" id="cat-bar-1" style="height: 8%; background: rgba(0,113,227,0.3);"></div>
+                  <div class="compound-bar-label">Intro</div>
+                </div>
+                <div class="compound-bar-group">
+                  <div class="compound-bar-value" id="cat-bar-val-2">$51K</div>
+                  <div class="compound-bar" id="cat-bar-2" style="height: 56%; background: rgba(0,113,227,0.5);"></div>
+                  <div class="compound-bar-label">Conservative</div>
+                </div>
+                <div class="compound-bar-group">
+                  <div class="compound-bar-value" id="cat-bar-val-3">$83K</div>
+                  <div class="compound-bar" id="cat-bar-3" style="height: 92%; background: rgba(0,113,227,0.75);"></div>
+                  <div class="compound-bar-label">Moderate</div>
+                </div>
+                <div class="compound-bar-group">
+                  <div class="compound-bar-value" id="cat-bar-val-4">$90K</div>
+                  <div class="compound-bar" id="cat-bar-4" style="height: 100%;"></div>
+                  <div class="compound-bar-label">Aggressive</div>
+                </div>
+              </div>
+              <p class="calc-card-sub" style="margin-top: 12px;">Monthly revenue by scenario. Each step adds treatments across dry eye, periorbital, and aesthetic categories.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="calc-assumptions" style="margin-top: 32px;">
+          <h4>Platform Treatment Menu &amp; Pricing</h4>
+          <ul style="grid-template-columns: 1fr 1fr;">
+            <li><strong>Dry Eye IPL+RF (Severe):</strong> $3,500/pkg</li>
+            <li><strong>Dry Eye IPL+RF (Moderate):</strong> $3,000/pkg</li>
+            <li><strong>Dry Eye IPL+RF (Standard):</strong> $2,500/pkg</li>
+            <li><strong>RF Bulk Heating/MGD:</strong> $1,600/pkg</li>
+            <li><strong>Blepharitis/Demodex:</strong> $900</li>
+            <li><strong>Chalazia/Stye:</strong> $900</li>
+            <li><strong>Ocular Rosacea/IPL MGD:</strong> $1,000</li>
+            <li><strong>Periorbital Tightening:</strong> $1,000</li>
+            <li><strong>Non-Surgical Bleph (Morpheus8):</strong> $1,755</li>
+            <li><strong>Face Remodeling (Morpheus8):</strong> $2,500</li>
+            <li><strong>Face &amp; Neck (Morpheus8):</strong> $3,000</li>
+            <li><strong>Photofacial (Lumecca):</strong> $1,200</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section-cta">
+      <div class="section-inner">
+        <h2 class="section-headline">Better surfaces.<br>Better surgery. Better outcomes.</h2>
+        <p class="section-body">Treat the surface before you measure it. 4 sessions over 8 weeks turns unreliable biometry into confident surgical planning.</p>
+        <a href="#" class="cta-link">Talk to a specialist</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ════════════════════════════════════ -->
+  <!-- OCULOPLASTIC -->
+  <!-- ════════════════════════════════════ -->
+  <div id="oculoplastic" class="specialty-content">
+
+    <section id="ocu-challenge" class="section-dark">
+      <div class="section-inner">
+        <p class="section-eyebrow">Opportunity</p>
+        <h2 class="section-headline">Three Revenue Streams You're<br>Leaving on the Table</h2>
+        <p class="research-intro">You already live in the elective, cash-pay, procedural world. You have the consultation infrastructure, the pricing psychology, and the aesthetic sensibility. What you don't have is a non-surgical option for mild-to-moderate patients, a rapid chalazion pathway, or a medical dry eye program that feeds your aesthetic funnel. Envision fills all three gaps with one platform.</p>
+
+        <div class="research-grid">
+          <div class="research-card">
+            <p class="research-num">Gap 1</p>
+            <h3>The Patients Who Aren't Surgical Yet</h3>
+            <p>The 55-year-old with early dermatochalasis who doesn't meet surgical criteria. The patient told "come back in a couple years." They leave with nothing — willing to pay, but your only tool was a scalpel and the pathology didn't justify it. So they find a medspa and never come back.</p>
+            <p><span class="research-stat">Morpheus8 Prime captures that entire population.</span> 12-pin fractional RF microneedling at 2mm depth, triangular wedge technique for natural brow elevation and lid tightening. 1-3 sessions, $699-999 each, zero downtime vs. 1-3 weeks surgical. These patients become your blepharoplasty patients in 5 years — you're not cannibalizing, you're building the relationship.</p>
+          </div>
+
+          <div class="research-card">
+            <p class="research-num">Gap 2</p>
+            <h3>The Chalazion Wait List</h3>
+            <p>The current pathway is broken. Patient gets referred for I&C, waits 3-6 months with a visible lid lesion, applies warm compresses that don't work. <span class="research-stat">The Envision non-surgical protocol eliminates the wait entirely — treatment starts within days.</span></p>
+            <p>Forma-I RF softens the obstructed gland, Lumecca-I IPL breaks the inflammatory cycle, then aggressive manual expression while tissue is softened. 3-4 sessions at $300 each, spaced 3-4 days apart. Resolved in under two weeks vs. months of waiting for surgical excision. Maintenance IPL prevents recurrence.</p>
+          </div>
+
+          <div class="research-card">
+            <p class="research-num">Gap 3</p>
+            <h3>The Dry Eye Epidemic You're Not Treating</h3>
+            <p>Your patient population is saturated with MGD and evaporative dry eye — the same aging demographic driving your surgical demand. They're already complaining about burning and tearing. They're already getting artificial tears that don't address gland obstruction.</p>
+            <p><span class="research-stat">Dry eye becomes the gateway to aesthetics.</span> Patients who come in for MGD treatment notice the RF skin tightening has opened their eyelids and reduced fine lines — now they're receptive to Morpheus8. The clinical sequencing supports it: DED first → Morpheus8 → injectables. A single patient entering through the dry eye door generates $5,000-8,000+ across the full pathway.</p>
+          </div>
+
+          <div class="research-card">
+            <p class="research-num">Gap 4</p>
+            <h3>Your Own Surgeries Create Dry Eye</h3>
+            <p>A 10-year retrospective of <span class="research-stat">892 blepharoplasty cases found 26.5% developed dry eye post-operatively.</span> The mechanisms: orbicularis excision reduces blink rate, eyelid incisions transect corneal sensory nerves, and lid position changes increase exposed surface area.</p>
+            <p>Right now that's managed with artificial tears and unpaid complaint visits. Envision flips it: <strong>screen pre-operatively</strong> with meibography to identify high-risk surfaces, <strong>treat before surgery</strong> to reduce post-op severity, and <strong>manage post-surgical DED</strong> in-house with billable treatment sessions instead of free chair time.</p>
+            <p class="research-cite">Liebert Pub, 892-case retrospective review; PubMed Central blepharoplasty outcomes</p>
+          </div>
+        </div>
+
+        <!-- Comparison table -->
+        <h3 style="font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px; color: var(--text-dark); margin-top: 48px; margin-bottom: 20px;">Morpheus8 vs. Surgical Blepharoplasty</h3>
+
+        <div class="research-grid" style="margin-bottom: 0;">
+          <div class="research-card" style="padding: 0; overflow: hidden;">
+            <div style="padding: 16px 20px; background: var(--blue);">
+              <h3 style="color: var(--white); font-size: 16px; margin: 0;">Morpheus8 Prime</h3>
+            </div>
+            <div style="padding: 20px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px;">
+                <div><strong style="color: var(--text-dark);">Candidate</strong><br><span style="color: var(--text-secondary);">Mild-to-moderate laxity</span></div>
+                <div><strong style="color: var(--text-dark);">Approach</strong><br><span style="color: var(--text-secondary);">RF microneedling, no incision</span></div>
+                <div><strong style="color: var(--text-dark);">Anesthesia</strong><br><span style="color: var(--text-secondary);">Topical numbing cream</span></div>
+                <div><strong style="color: var(--text-dark);">Downtime</strong><br><span style="color: var(--text-secondary);">Zero</span></div>
+                <div><strong style="color: var(--text-dark);">Cost</strong><br><span style="color: var(--text-secondary);">$699-999/session × 1-3</span></div>
+                <div><strong style="color: var(--text-dark);">Duration</strong><br><span style="color: var(--text-secondary);">2-3 years with maintenance</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="research-card" style="padding: 0; overflow: hidden;">
+            <div style="padding: 16px 20px; background: var(--text-dark);">
+              <h3 style="color: var(--white); font-size: 16px; margin: 0;">Surgical Blepharoplasty</h3>
+            </div>
+            <div style="padding: 20px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px;">
+                <div><strong style="color: var(--text-dark);">Candidate</strong><br><span style="color: var(--text-secondary);">Moderate-to-severe laxity</span></div>
+                <div><strong style="color: var(--text-dark);">Approach</strong><br><span style="color: var(--text-secondary);">Incision, excision, sutures</span></div>
+                <div><strong style="color: var(--text-dark);">Anesthesia</strong><br><span style="color: var(--text-secondary);">Local + sedation or general</span></div>
+                <div><strong style="color: var(--text-dark);">Downtime</strong><br><span style="color: var(--text-secondary);">1-3 weeks</span></div>
+                <div><strong style="color: var(--text-dark);">Cost</strong><br><span style="color: var(--text-secondary);">$4,000-12,000 all-in</span></div>
+                <div><strong style="color: var(--text-dark);">Duration</strong><br><span style="color: var(--text-secondary);">7-10+ years</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Treatment funnel -->
+        <h3 style="font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px; color: var(--text-dark); margin-top: 48px; margin-bottom: 20px;">The Treatment Funnel</h3>
+
+        <div class="flow">
+          <div class="flow-step">
+            <p class="flow-who">Entry Point</p>
+            <p class="flow-title">Dry Eye / MGD</p>
+            <p class="flow-desc">Forma-I + Lumecca-I. Medical complaint, not cosmetic. 4 sessions.</p>
+            <p class="flow-time">$499-699/session</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">Upsell</p>
+            <p class="flow-title">Morpheus8 Prime</p>
+            <p class="flow-desc">Patient notices RF tightening. Now receptive to periorbital rejuvenation. 1-3 sessions.</p>
+            <p class="flow-time">$699-999/session</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">Enhancement</p>
+            <p class="flow-title">Injectables</p>
+            <p class="flow-desc">Botox/fillers deployed last. Heat treatments always precede injectables.</p>
+            <p class="flow-time">Additional revenue</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">Recurring</p>
+            <p class="flow-title">Maintenance</p>
+            <p class="flow-desc">DED every 6-12 mo. Morpheus8 every 12-24 mo. Ongoing relationship.</p>
+            <p class="flow-time">$5K-8K+ lifetime</p>
+          </div>
+        </div>
+
+        <div class="screening-callout" style="margin-top: 40px;">
+          <p>A single patient entering through the dry eye door can generate $5,000-8,000+ across the full treatment pathway. They entered with a medical complaint — the aesthetic conversion happens organically as they see their own results.</p>
+        </div>
+
+        <div class="research-bottom-line" style="margin-top: 32px;">
+          <h3>Why oculoplastic is uniquely positioned</h3>
+          <p>Your typical patient is the highest-value dry eye patient. They're already spending out of pocket on their appearance. They have disposable income. They respond to before-and-after imaging. They refer friends. And unlike a glaucoma patient who returns annually for a covered exam, your patients return voluntarily and pay cash for every visit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ocu-solution" class="section-light">
+      <div class="section-inner">
+        <p class="section-eyebrow">The Envision Answer</p>
+        <h2 class="section-headline">Three modalities. One platform.<br>No OR time required.</h2>
+        <p class="section-body">Envision combines medical dry eye treatment with periorbital aesthetics — letting you treat the surface disease, rejuvenate the periorbital area, and resolve chalazia all without stepping into the operating room.</p>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <p class="feature-label">Forma-I</p>
+            <h3 class="feature-title">MGD Treatment + Skin Tightening</h3>
+            <p class="feature-desc">Bipolar RF restores meibomian gland function while simultaneously stimulating periorbital collagen remodeling. The medical treatment that doubles as an aesthetic gateway.</p>
+          </div>
+          <div class="feature-card">
+            <p class="feature-label">Lumecca-I</p>
+            <h3 class="feature-title">IPL for Surface & Skin</h3>
+            <p class="feature-desc">Treats ocular rosacea, blepharitis, and Demodex while clearing periocular pigmentation, sun damage, and vascular lesions. Medical and cosmetic in one session.</p>
+          </div>
+          <div class="feature-card">
+            <p class="feature-label">Morpheus8 Prime</p>
+            <h3 class="feature-title">Non-Surgical Periorbital Lift</h3>
+            <p class="feature-desc">Fractional RF microneedling for lid hooding, laxity, and fine lines. Zero downtime. $699-999/session. Captures the pre-surgical patient who would otherwise leave with nothing — or go to a medspa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ocu-screening" class="section-dark">
+      <div class="section-inner">
+        <p class="section-eyebrow">Screening & Conversion Pathway</p>
+        <h2 class="section-headline">The Aesthetic Conversion<br>That Sells Itself</h2>
+        <p class="research-intro">In glaucoma, you screen to find hidden disease. In cataract, you screen to protect a surgical investment. In oculoplastic, you screen to find the starting point of a treatment journey that escalates naturally from medical to aesthetic — with each step generating higher revenue than the last.</p>
+
+        <!-- Screening -->
+        <div class="screening-stat-banner" style="border-left: 3px solid var(--blue);">
+          <div class="stat-num" style="font-size: 40px; color: var(--text-dark);">5-7 min</div>
+          <p><strong>Same three core diagnostics</strong> — but the clinical conversation shifts. Your patient already came for something they can see in the mirror. The screening shows them the full picture so you can address all of it.</p>
+        </div>
+
+        <div class="screening-tests">
+
+          <div class="screening-test">
+            <div class="test-meta">
+              <p class="test-num">Test 1</p>
+              <h3 class="test-name">Meibography</h3>
+              <p class="test-time">2-3 min / Technician</p>
+            </div>
+            <div class="test-body">
+              <p>Identifies gland obstruction and dropout — but in oculoplastic context it also <strong>establishes a medical condition underlying the cosmetic concern.</strong> Patient came for hooded lids. Meibography shows 60% gland atrophy. Now you have a medical reason to start with Forma-I and Lumecca-I before discussing aesthetics.</p>
+              <p>This sequencing isn't arbitrary — the InMode clinical protocol explicitly requires dry eye be controlled before aesthetic treatments begin.</p>
+            </div>
+          </div>
+
+          <div class="screening-test">
+            <div class="test-meta">
+              <p class="test-num">Test 2</p>
+              <h3 class="test-name">NIKBUT</h3>
+              <p class="test-time">Under 1 min / Automated</p>
+            </div>
+            <div class="test-body">
+              <p>For the blepharoplasty candidate: surgery will make it worse — a patient with TBUT of 3 seconds going in will have a miserable recovery. For the Morpheus8 candidate: <strong>establishes baseline surface health you'll track through the entire treatment progression.</strong></p>
+            </div>
+          </div>
+
+          <div class="screening-test">
+            <div class="test-meta">
+              <p class="test-num">Test 3</p>
+              <h3 class="test-name">Fluorescein Staining</h3>
+              <p class="test-time">2-3 min / Includes photo</p>
+            </div>
+            <div class="test-body">
+              <p>Does double duty in oculoplastic: shows the patient their eyes have a <strong>real medical problem, not just a cosmetic one</strong>, and creates clinical documentation supporting medical necessity of DED treatment before any aesthetic work.</p>
+            </div>
+          </div>
+
+          <div class="screening-test">
+            <div class="test-meta">
+              <p class="test-num">Unique</p>
+              <h3 class="test-name">External Photography</h3>
+              <p class="test-time">2-3 min / Standardized</p>
+            </div>
+            <div class="test-body">
+              <p><strong>Essential for aesthetic patients.</strong> Take standardized photos at initial screening: eyes open, eyes closed, upward gaze, lateral view. Repeat at every milestone — after DED protocol, after each Morpheus8 session. The visual progression sustains patient commitment through multi-phase treatment and generates referrals when they show friends.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- The conversion moment -->
+        <div class="research-bottom-line">
+          <h3>The conversion moment</h3>
+          <p>By session 3-4 of the DED protocol, patients notice their eyelids look different. The RF energy that melts obstructed meibum at 43°C also stimulates fibroblast activity and collagen production. Tighter skin. Reduced hooding. A more open, lifted appearance. The patient sees it, comments on it — and the Morpheus8 conversation becomes a warm continuation of something already working, not a cold pitch.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treatment sequencing -->
+    <section id="ocu-conversion" class="section-light">
+      <div class="section-inner">
+        <p class="section-eyebrow">Treatment Sequencing</p>
+        <h2 class="section-headline">Why Order Matters</h2>
+        <p class="research-intro">The protocol is explicit: deeper to more superficial, medical before aesthetic, heat before injectables. Each phase follows clinically from the one before it.</p>
+
+        <div class="flow">
+          <div class="flow-step" style="border-left: 3px solid var(--blue);">
+            <p class="flow-who">Phase 1 — Medical</p>
+            <p class="flow-title">Control DED</p>
+            <p class="flow-desc">Forma-I + Lumecca-I + expression. 4 sessions. Restores glands, calms inflammation, begins collagen remodeling. Cannot skip this phase.</p>
+            <p class="flow-time">$2,000-2,800</p>
+          </div>
+          <div class="flow-step" style="border-left: 3px solid var(--blue);">
+            <p class="flow-who">Phase 2 — Aesthetic</p>
+            <p class="flow-title">Morpheus8 Prime</p>
+            <p class="flow-desc">Deeper dermal remodeling. Prime tip, 12 pins, 2mm depth. Triangular wedge for brow/lid elevation. 1-3 sessions. Can combine with DED maintenance visits.</p>
+            <p class="flow-time">$699-2,997</p>
+          </div>
+          <div class="flow-step" style="border-left: 3px solid var(--blue);">
+            <p class="flow-who">Phase 3 — Refinement</p>
+            <p class="flow-title">Injectables</p>
+            <p class="flow-desc">Botox + fillers deployed LAST. Heat must precede injectables. Botox near lower lid with laxity can worsen DED by disrupting blink mechanics.</p>
+            <p class="flow-time">$500-2,000+</p>
+          </div>
+          <div class="flow-step" style="border-left: 3px solid var(--blue);">
+            <p class="flow-who">Phase 4 — Recurring</p>
+            <p class="flow-title">Maintenance + Retail</p>
+            <p class="flow-desc">DED every 6-12 mo. Morpheus8 every 12-24 mo. Compresses, omega-3, foamer, SPF, skincare. Multi-year relationship.</p>
+            <p class="flow-time">$1,200-2,400/yr</p>
+          </div>
+        </div>
+
+        <!-- OD conversation guide -->
+        <h3 style="font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px; color: var(--text-dark); margin-top: 56px; margin-bottom: 20px;">How the OD Navigates the Aesthetic Conversation</h3>
+
+        <div class="feature-grid">
+          <div class="feature-card" style="background: var(--white); border: 1px solid rgba(0,0,0,0.06);">
+            <p class="feature-label">Visit 1 — DED Consult</p>
+            <h3 class="feature-title">Focus entirely on medical findings</h3>
+            <p class="feature-desc" style="line-height: 1.57;">Show meibography, explain gland damage, present DED treatment plan. Don't mention aesthetics. The patient came for a medical reason. Treat it as one.</p>
+          </div>
+
+          <div class="feature-card" style="background: var(--white); border: 1px solid rgba(0,0,0,0.06);">
+            <p class="feature-label">Sessions 2-3 — Plant the Seed</p>
+            <h3 class="feature-title">Acknowledge changes naturally</h3>
+            <p class="feature-desc" style="line-height: 1.57;">When the patient notices their lids look different: "That's a secondary benefit of the RF — the same energy heating your glands stimulates collagen in the skin." Don't push. Let them process.</p>
+          </div>
+
+          <div class="feature-card" style="background: var(--white); border: 1px solid rgba(0,0,0,0.06);">
+            <p class="feature-label">Visit 5 — Post-Treatment</p>
+            <h3 class="feature-title">Show the before-and-after photos</h3>
+            <p class="feature-desc" style="line-height: 1.57;">Side-by-side: meibography improvement, NIKBUT improvement, AND external photos. Patient sees healthier eyes AND younger appearance. Now introduce Morpheus8 as the next phase. "We can add it to your maintenance visits."</p>
+          </div>
+        </div>
+
+        <!-- Revenue escalation -->
+        <div class="screening-callout" style="margin-top: 40px; border-left-color: var(--blue);">
+          <p style="font-style: normal;"><strong style="color: var(--text-dark);">$5,000-10,000+</strong> per patient before maintenance, with $1,200-2,400 in annual recurring revenue. They entered with a $20 bottle of artificial tears as their treatment plan. They leave as a multi-year aesthetic relationship. At no point did anyone "sell" them anything — the results at each phase created the demand for the next.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="ocu-implementation" class="section-dark">
+      <div class="section-inner">
+        <p class="section-eyebrow">Implementation</p>
+        <h2 class="section-headline">A Practice-Within-a-Practice.<br>Zero Surgeon Chair Time.</h2>
+        <p class="research-intro">This isn't ancillary support. This is a fully autonomous program that runs its own patient pipeline, generates revenue across escalating service tiers, and feeds surgical candidates back to the surgeon. The surgeon doesn't support this program — this program supports the surgeon.</p>
+
+        <!-- What the surgeon does -->
+        <h3 style="font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px; color: var(--text-dark); margin-top: 48px; margin-bottom: 20px;">The Surgeon Does Two Things</h3>
+
+        <div class="research-grid" style="margin-bottom: 40px;">
+          <div class="research-card">
+            <p class="research-num">01</p>
+            <h3>Flag & Refer</h3>
+            <p>Three patient types get routed in with one sentence each:</p>
+            <p><strong>"Not surgical yet"</strong> — "There's a non-surgical program we run in-house that can improve skin quality and give you some lift without any downtime."</p>
+            <p><strong>Lid disease</strong> — "We can start treating this in-office this week — no surgery, no wait."</p>
+            <p><strong>Post-surgical</strong> — "The surface takes a hit after lid surgery. My ocular surface team will get your eyes comfortable and help your result settle in faster."</p>
+          </div>
+          <div class="research-card">
+            <p class="research-num">02</p>
+            <h3>Receive Patients Back</h3>
+            <p>The program feeds surgical candidates upstream. The Morpheus8 patient who progresses over 2 years eventually needs blepharoplasty — and they're already in-house. The DED patient screened with early ptosis gets referred for surgical evaluation.</p>
+            <p><strong>The pipeline builds itself</strong> from every patient the surgeon routes in, and returns them when they're ready for the OR.</p>
+          </div>
+        </div>
+
+        <!-- 4 Entry Points Flow -->
+        <h3 style="font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px; color: var(--text-dark); margin-top: 48px; margin-bottom: 20px;">Four Entry Points, One Escalation Path</h3>
+
+        <div class="flow">
+          <div class="flow-step">
+            <p class="flow-who">Entry A</p>
+            <p class="flow-title">"Not Surgical Yet"</p>
+            <p class="flow-desc">Surgeon refers mild cases. OD screens, starts DED protocol, progresses to Morpheus8 after surface stabilized.</p>
+            <p class="flow-time">Surgeon referral</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">Entry B</p>
+            <p class="flow-title">Chalazion</p>
+            <p class="flow-desc">Immediate non-surgical treatment. Resolved in 2 weeks. OD then screens for underlying MGD → full DED protocol → aesthetics.</p>
+            <p class="flow-time">$300/session × 3-4</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">Entry C</p>
+            <p class="flow-title">Post-Surgical</p>
+            <p class="flow-desc">Bleph/ptosis patient with post-op DED. Surgeon created the problem, program fixes it. Most clinically justified entry point.</p>
+            <p class="flow-time">Surgeon referral</p>
+          </div>
+          <div class="flow-step">
+            <p class="flow-who">Entry D</p>
+            <p class="flow-title">Direct / Marketing</p>
+            <p class="flow-desc">"Dry eye treatment," "non-surgical lid tightening," "chalazion without surgery." Incremental volume the practice never had.</p>
+            <p class="flow-time">Net new patients</p>
+          </div>
+        </div>
+
+        <!-- Role breakdown -->
+        <div class="role-grid" style="margin-top: 48px;">
+          <div class="role-card">
+            <p class="feature-label">The OD</p>
+            <h3>Clinical director. Owns every patient.</h3>
+            <ul>
+              <li>All consultations & diagnostic assessments</li>
+              <li>Manual gland expression (5 min/session)</li>
+              <li>All Morpheus8 treatments</li>
+              <li>Treatment planning & follow-up evals</li>
+              <li>Injectables (in states with privileges)</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <p class="feature-label">The Technician</p>
+            <h3>Operational backbone of every session.</h3>
+            <ul>
+              <li>Forma-I RF treatment (20 min)</li>
+              <li>Lumecca-I IPL therapy (5-10 min)</li>
+              <li>Patient prep including Morpheus8 numbing</li>
+              <li>Post-treatment care & instructions</li>
+              <li>Retail product dispensing at every visit</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <p class="feature-label">The Coordinator</p>
+            <h3>Scheduling, sales & documentation.</h3>
+            <ul>
+              <li>Treatment package sales & consents</li>
+              <li>Before-and-after photo documentation</li>
+              <li>Follow-up appointment booking</li>
+              <li>Retail inventory & reorder management</li>
+              <li>Can be absorbed by front desk initially</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="screening-callout" style="margin-top: 40px;">
+          <p>The oculoplastic surgeon is not on the org chart of this program. They're a referral source and a beneficiary of the patient pipeline. That's it. The program runs beneath them, around them, and feeds patients back to them when they're ready for the OR.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="ocu-roi" class="section-light">
+      <div class="section-inner">
+        <p class="section-eyebrow">ROI</p>
+        <h2 class="section-headline">The Financial Case</h2>
+
+        <p class="calc-context">Treatment packages range from $900 (blepharitis/chalazia) to $3,500 (severe dry eye IPL+RF). The platform generates revenue across dry eye and periorbital aesthetics from a single device. Morpheus8 adds $262.50/series in consumables; Forma-I and Lumecca-I cost nothing per use.</p>
+
+        <div class="calc-layout">
+
+          <div class="calc-inputs">
+            <div class="calc-input-group">
+              <label>Select your growth scenario</label>
+              <div class="calc-toggle ocu-scenario-toggle" style="flex-direction: column; border-radius: 12px;">
+                <button data-scenario="intro" style="border-radius: 12px 12px 0 0; border-bottom: 1px solid rgba(0,0,0,0.06); border-right: none; text-align: left; padding: 14px 16px;">
+                  <span style="display:block; font-weight:600; color: var(--text-dark);">Introductory</span>
+                  <span style="display:block; font-size:11px; color: var(--text-tertiary); margin-top:2px;">~1 treatment/week</span>
+                </button>
+                <button data-scenario="conservative" class="active" style="border-bottom: 1px solid rgba(0,0,0,0.06); border-right: none; text-align: left; padding: 14px 16px;">
+                  <span style="display:block; font-weight:600; color: var(--text-dark);">Conservative</span>
+                  <span style="display:block; font-size:11px; color: var(--text-tertiary); margin-top:2px;">5.5 treatments/week</span>
+                </button>
+                <button data-scenario="moderate" style="border-bottom: 1px solid rgba(0,0,0,0.06); border-right: none; text-align: left; padding: 14px 16px;">
+                  <span style="display:block; font-weight:600; color: var(--text-dark);">Moderate</span>
+                  <span style="display:block; font-size:11px; color: var(--text-tertiary); margin-top:2px;">7.25 treatments/week · 1.45/day</span>
+                </button>
+                <button data-scenario="aggressive" style="border-radius: 0 0 12px 12px; border-right: none; text-align: left; padding: 14px 16px;">
+                  <span style="display:block; font-weight:600; color: var(--text-dark);">Aggressive</span>
+                  <span style="display:block; font-size:11px; color: var(--text-tertiary); margin-top:2px;">10.5 treatments/week · 2.1/day</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-input-group">
+              <label>Sample treatment mix</label>
+              <div id="ocu-treatment-mix" style="font-size: 12px; color: var(--text-secondary); line-height: 1.7;"></div>
+            </div>
+          </div>
+
+          <div class="calc-outputs">
+            <div class="calc-card">
+              <p class="calc-card-label">Treatments / month</p>
+              <p class="calc-card-num" id="ocu-out-monthly-tx">22</p>
+            </div>
+            <div class="calc-card">
+              <p class="calc-card-label">Monthly revenue</p>
+              <p class="calc-card-num" id="ocu-out-monthly-rev">$50,900</p>
+            </div>
+            <div class="calc-card">
+              <p class="calc-card-label">Months to recoup investment</p>
+              <p class="calc-card-num" id="ocu-out-payback" style="font-size: 36px;">3.2</p>
+            </div>
+            <div class="calc-card full-width" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0; background: none; border: none;">
+              <div class="calc-card hero-card" style="margin: 0;">
+                <p class="calc-card-label">Year 1 Profit</p>
+                <p class="calc-card-num" id="ocu-out-year1">$565,290</p>
+              </div>
+              <div class="calc-card hero-card" style="background: var(--blue); margin: 0;">
+                <p class="calc-card-label">3-Year Profit</p>
+                <p class="calc-card-num" id="ocu-out-year3">$1,695,870</p>
+                <p class="calc-card-sub">Based on consistent volume at selected scenario level</p>
+              </div>
+            </div>
+
+            <div class="compound-chart">
+              <p class="calc-card-label">Revenue growth by scenario</p>
+              <div class="compound-bars">
+                <div class="compound-bar-group">
+                  <div class="compound-bar-value" id="ocu-bar-val-1">$7K</div>
+                  <div class="compound-bar" id="ocu-bar-1" style="height: 8%; background: rgba(0,113,227,0.3);"></div>
+                  <div class="compound-bar-label">Intro</div>
+                </div>
+                <div class="compound-bar-group">
+                  <div class="compound-bar-value" id="ocu-bar-val-2">$51K</div>
+                  <div class="compound-bar" id="ocu-bar-2" style="height: 56%; background: rgba(0,113,227,0.5);"></div>
+                  <div class="compound-bar-label">Conservative</div>
+                </div>
+                <div class="compound-bar-group">
+                  <div class="compound-bar-value" id="ocu-bar-val-3">$83K</div>
+                  <div class="compound-bar" id="ocu-bar-3" style="height: 92%; background: rgba(0,113,227,0.75);"></div>
+                  <div class="compound-bar-label">Moderate</div>
+                </div>
+                <div class="compound-bar-group">
+                  <div class="compound-bar-value" id="ocu-bar-val-4">$90K</div>
+                  <div class="compound-bar" id="ocu-bar-4" style="height: 100%;"></div>
+                  <div class="compound-bar-label">Aggressive</div>
+                </div>
+              </div>
+              <p class="calc-card-sub" style="margin-top: 12px;">Monthly revenue by scenario. Each step adds treatments across dry eye, periorbital, and aesthetic categories.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="calc-assumptions" style="margin-top: 32px;">
+          <h4>Platform Treatment Menu &amp; Pricing</h4>
+          <ul style="grid-template-columns: 1fr 1fr;">
+            <li><strong>Dry Eye IPL+RF (Severe):</strong> $3,500/pkg</li>
+            <li><strong>Dry Eye IPL+RF (Moderate):</strong> $3,000/pkg</li>
+            <li><strong>Dry Eye IPL+RF (Standard):</strong> $2,500/pkg</li>
+            <li><strong>RF Bulk Heating/MGD:</strong> $1,600/pkg</li>
+            <li><strong>Blepharitis/Demodex:</strong> $900</li>
+            <li><strong>Chalazia/Stye:</strong> $900</li>
+            <li><strong>Ocular Rosacea/IPL MGD:</strong> $1,000</li>
+            <li><strong>Periorbital Tightening:</strong> $1,000</li>
+            <li><strong>Non-Surgical Bleph (Morpheus8):</strong> $1,755</li>
+            <li><strong>Face Remodeling (Morpheus8):</strong> $2,500</li>
+            <li><strong>Face &amp; Neck (Morpheus8):</strong> $3,000</li>
+            <li><strong>Photofacial (Lumecca):</strong> $1,200</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section-cta">
+      <div class="section-inner">
+        <h2 class="section-headline">Capture patients before they<br>walk into a med spa.</h2>
+        <p class="section-body">Medical-grade periorbital aesthetics, delivered by the specialist they already trust. One platform, three revenue streams.</p>
+        <a href="#" class="cta-link">Talk to a specialist</a>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.specialty-btn');
+    const sections = document.querySelectorAll('.specialty-content');
+    const navLinks = document.querySelectorAll('#nav-links a');
+
+    // Section ID prefixes per specialty
+    const sectionMap = {
+      glaucoma: {
+        challenge: 'challenge',
+        solution: 'solution',
+        screening: 'screening',
+        conversion: 'conversion',
+        implementation: 'implementation',
+        roi: 'roi'
+      },
+      cataract: {
+        challenge: 'cat-challenge',
+        solution: 'cat-solution',
+        screening: 'cat-screening',
+        conversion: 'cat-conversion',
+        implementation: 'cat-implementation',
+        roi: 'cat-roi'
+      },
+      oculoplastic: {
+        challenge: 'ocu-challenge',
+        solution: 'ocu-solution',
+        screening: 'ocu-screening',
+        conversion: 'ocu-conversion',
+        implementation: 'ocu-implementation',
+        roi: 'ocu-roi'
+      }
+    };
+
+    let activeSpecialty = null;
+
+    // Nav link click handler
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!activeSpecialty) return; // no specialty selected, do nothing
+        const sectionKey = link.dataset.section;
+        const targetId = sectionMap[activeSpecialty][sectionKey];
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Specialty button click handler
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.target;
+        const wasActive = btn.classList.contains('active');
+
+        // Reset all
+        buttons.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => {
+          s.classList.remove('visible');
+          s.style.display = 'none';
+        });
+
+        if (!wasActive) {
+          btn.classList.add('active');
+          activeSpecialty = target;
+          const content = document.getElementById(target);
+          content.style.display = 'block';
+          content.offsetHeight;
+          content.classList.add('visible');
+          setTimeout(() => {
+            content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 100);
+        } else {
+          activeSpecialty = null;
+        }
+      });
+    });
+  </script>
+
+  <script>
+    // ── ROI Calculator (Dr. Walia AAO Data) ──
+    const scenarios = {
+      intro: {
+        txPerMonth: 4, txPerWeek: 1,
+        monthlyRev: 7055, consumables: 263,
+        monthlyProfit: 4292, payback: '—',
+        year1: null, year3: null,
+        mix: [
+          'Dry Eye IPL+RF Severe &times; 1',
+          'Blepharitis/Demodex &times; 1',
+          'Chalazia/Stye &times; 1',
+          'Non-Surgical Bleph (Morpheus8) &times; 1',
+        ]
+      },
+      conservative: {
+        txPerMonth: 22, txPerWeek: 5.5,
+        monthlyRev: 50900, consumables: 1050,
+        monthlyProfit: 47100, payback: '3.2',
+        year1: 565290, year3: 1695870,
+        mix: [
+          'Dry Eye IPL+RF Severe &times; 4',
+          'Dry Eye IPL+RF Moderate &times; 4',
+          'Blepharitis/Demodex &times; 3',
+          'Chalazia/Stye &times; 3',
+          'Non-Surgical Bleph &times; 4',
+          'Face Remodeling &times; 1',
+          'Additional periorbital &amp; aesthetic treatments',
+        ]
+      },
+      moderate: {
+        txPerMonth: 29, txPerWeek: 7.25,
+        monthlyRev: 83475, consumables: 1313,
+        monthlyProfit: 58088, payback: '2.5',
+        year1: 697055, year3: 2091150,
+        mix: [
+          'Dry Eye IPL+RF Severe &times; 5',
+          'Dry Eye IPL+RF Moderate &times; 5',
+          'Dry Eye IPL+RF Standard &times; 5',
+          'Blepharitis/Demodex &times; 4',
+          'Chalazia/Stye &times; 4',
+          'Non-Surgical Bleph &times; 5',
+          'Face &amp; Body Morpheus8 treatments',
+        ]
+      },
+      aggressive: {
+        txPerMonth: 42, txPerWeek: 10.5,
+        monthlyRev: 90330, consumables: 1575,
+        monthlyProfit: 81968, payback: '1.8',
+        year1: 1000155, year3: 3001230,
+        mix: [
+          'Dry Eye IPL+RF Severe &times; 6',
+          'Dry Eye IPL+RF Moderate &times; 6',
+          'Dry Eye IPL+RF Standard &times; 6',
+          'Ocular Rosacea &times; 1',
+          'Blepharitis/Demodex &times; 5',
+          'Chalazia/Stye &times; 5',
+          'Non-Surgical Bleph &times; 6',
+          'Face, Body &amp; Aesthetic Morpheus8 treatments',
+        ]
+      }
+    };
+
+    function fmt(n) {
+      return '$' + Math.floor(n).toLocaleString('en-US');
+    }
+
+    function updateScenario(key) {
+      const s = scenarios[key];
+      document.getElementById('out-monthly-tx').textContent = s.txPerMonth;
+      document.getElementById('out-monthly-rev').textContent = fmt(s.monthlyRev);
+      document.getElementById('out-payback').textContent = s.payback;
+      document.getElementById('out-year1').textContent = s.year1 ? fmt(s.year1) : '—';
+      document.getElementById('out-year3').textContent = s.year3 ? fmt(s.year3) : '—';
+
+      // Treatment mix
+      const mixEl = document.getElementById('treatment-mix');
+      mixEl.innerHTML = s.mix.map(m => '<div style="padding: 3px 0; border-bottom: 1px solid rgba(0,0,0,0.04);">' + m + '</div>').join('');
+
+      // Highlight active bar
+      const revs = [7055, 50900, 83475, 90330];
+      const keys = ['intro', 'conservative', 'moderate', 'aggressive'];
+      const labels = ['$7K', '$51K', '$83K', '$90K'];
+      const heights = [8, 56, 92, 100];
+      const activeIdx = keys.indexOf(key);
+
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('bar-val-' + (i+1)).textContent = labels[i];
+        const bar = document.getElementById('bar-' + (i+1));
+        bar.style.height = heights[i] + '%';
+        if (i === activeIdx) {
+          bar.style.background = 'var(--blue)';
+        } else {
+          bar.style.background = 'rgba(0,113,227,' + (0.15 + i * 0.15) + ')';
+        }
+      }
+    }
+
+    // Scenario toggle
+    document.querySelectorAll('#scenario-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#scenario-toggle button').forEach(b => {
+          b.classList.remove('active');
+          b.querySelectorAll('span').forEach(sp => {
+            if (sp.style.fontWeight === '600') sp.style.color = 'var(--text-dark)';
+          });
+        });
+        btn.classList.add('active');
+        updateScenario(btn.dataset.scenario);
+      });
+    });
+
+    // Initial
+    updateScenario('conservative');
+
+    // ── Cataract ROI Calculator (same data, different DOM) ──
+    function updateCatScenario(key) {
+      const s = scenarios[key];
+
+      document.getElementById('cat-out-monthly-tx').textContent = s.txPerMonth;
+      document.getElementById('cat-out-monthly-rev').textContent = fmt(s.monthlyRev);
+      document.getElementById('cat-out-payback').textContent = s.payback;
+      document.getElementById('cat-out-year1').textContent = s.year1 ? fmt(s.year1) : '—';
+      document.getElementById('cat-out-year3').textContent = s.year3 ? fmt(s.year3) : '—';
+
+      const mixEl = document.getElementById('cat-treatment-mix');
+      mixEl.innerHTML = s.mix.map(m => '<div style="padding: 3px 0; border-bottom: 1px solid rgba(0,0,0,0.04);">' + m + '</div>').join('');
+
+      const keys = ['intro', 'conservative', 'moderate', 'aggressive'];
+      const labels = ['$7K', '$51K', '$83K', '$90K'];
+      const heights = [8, 56, 92, 100];
+      const activeIdx = keys.indexOf(key);
+
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('cat-bar-val-' + (i+1)).textContent = labels[i];
+        const bar = document.getElementById('cat-bar-' + (i+1));
+        bar.style.height = heights[i] + '%';
+        bar.style.background = i === activeIdx ? 'var(--blue)' : 'rgba(0,113,227,' + (0.15 + i * 0.15) + ')';
+      }
+    }
+
+    document.querySelectorAll('.cat-scenario-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-scenario-toggle button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateCatScenario(btn.dataset.scenario);
+      });
+    });
+
+    updateCatScenario('conservative');
+
+    // ── Oculoplastic ROI Calculator ──
+    function updateOcuScenario(key) {
+      const s = scenarios[key];
+
+      document.getElementById('ocu-out-monthly-tx').textContent = s.txPerMonth;
+      document.getElementById('ocu-out-monthly-rev').textContent = fmt(s.monthlyRev);
+      document.getElementById('ocu-out-payback').textContent = s.payback;
+      document.getElementById('ocu-out-year1').textContent = s.year1 ? fmt(s.year1) : '—';
+      document.getElementById('ocu-out-year3').textContent = s.year3 ? fmt(s.year3) : '—';
+
+      const mixEl = document.getElementById('ocu-treatment-mix');
+      mixEl.innerHTML = s.mix.map(m => '<div style="padding: 3px 0; border-bottom: 1px solid rgba(0,0,0,0.04);">' + m + '</div>').join('');
+
+      const keys = ['intro', 'conservative', 'moderate', 'aggressive'];
+      const labels = ['$7K', '$51K', '$83K', '$90K'];
+      const heights = [8, 56, 92, 100];
+      const activeIdx = keys.indexOf(key);
+
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('ocu-bar-val-' + (i+1)).textContent = labels[i];
+        const bar = document.getElementById('ocu-bar-' + (i+1));
+        bar.style.height = heights[i] + '%';
+        bar.style.background = i === activeIdx ? 'var(--blue)' : 'rgba(0,113,227,' + (0.15 + i * 0.15) + ')';
+      }
+    }
+
+    document.querySelectorAll('.ocu-scenario-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ocu-scenario-toggle button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateOcuScenario(btn.dataset.scenario);
+      });
+    });
+
+    updateOcuScenario('conservative');
+  </script>
+
+</body>
+</html>
